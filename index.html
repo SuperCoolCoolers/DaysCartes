@@ -57,10 +57,79 @@
 
     .hidden { display: none !important; }
 
+    /* Mascot */
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .mascot-wrap {
+      width: 74px;
+      height: 74px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      animation: bob 2.6s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+    .speech-bubble {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      max-width: 240px;
+    }
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: var(--surface);
+      border-left: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .mini-mascot-wrap {
+      width: 34px;
+      height: 34px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.15s, transform 0.15s;
+    }
+    .mini-mascot-wrap.happy { background: var(--t-elem-bg); transform: scale(1.1); }
+    .mini-mascot-wrap.oops { background: #fee2e2; transform: rotate(-6deg); }
+    .mini-mascot-wrap.sweat { background: #ffedd5; }
+
     /* Brand Header */
     .brand-header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .brand-badge {
       display: inline-block;
@@ -69,16 +138,16 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: var(--yellow);
+      background: var(--surface);
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     h1.logo {
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
@@ -86,15 +155,15 @@
     }
     .subtitle {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
     /* Tier Hub Cards */
     .tier-list {
       display: grid;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 11px;
+      margin-bottom: 16px;
     }
     .tier-card {
       width: 100%;
@@ -104,7 +173,7 @@
       align-items: center;
       background: var(--surface);
       color: var(--ink);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 14px;
       border: 2px solid var(--ink);
       box-shadow: 0 4px 0 var(--ink);
@@ -143,7 +212,7 @@
     .tag-college { background: var(--t-col-bg); }
 
     .tier-name {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: block;
@@ -151,12 +220,12 @@
     .tier-meta {
       font-family: "JetBrains Mono", monospace;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
     }
     .tier-status {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 8px;
@@ -192,18 +261,14 @@
       color: var(--ink);
       box-shadow: 0 4px 0 var(--ink);
     }
-    .btn-accent:active {
-      box-shadow: 0 1px 0 var(--ink);
-    }
+    .btn-accent:active { box-shadow: 0 1px 0 var(--ink); }
     .btn-secondary {
       background: var(--surface);
       color: var(--ink);
       box-shadow: 0 4px 0 var(--ink);
       margin-top: 10px;
     }
-    .btn-secondary:active {
-      box-shadow: 0 1px 0 var(--ink);
-    }
+    .btn-secondary:active { box-shadow: 0 1px 0 var(--ink); }
 
     /* Game Screen */
     .top-bar {
@@ -212,6 +277,11 @@
       align-items: center;
       margin-bottom: 10px;
     }
+    .top-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .back-btn {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -219,7 +289,7 @@
       border-radius: 8px;
       color: var(--ink);
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       padding: 5px 10px;
@@ -254,7 +324,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
     .dot {
       height: 8px;
@@ -291,13 +361,13 @@
     .timer-fill.low { background: var(--red); }
 
     .question-box {
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
-      min-height: 82px;
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.3;
@@ -371,7 +441,7 @@
     #whiteboard {
       display: block;
       width: 100%;
-      height: 126px;
+      height: 122px;
       background-color: #ffffff;
       background-image:
         linear-gradient(to right, rgba(99, 102, 241, 0.09) 1px, transparent 1px),
@@ -386,12 +456,12 @@
       background: var(--surface);
       border: 2px solid var(--ink);
       border-radius: 12px;
-      height: 50px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: "JetBrains Mono", monospace;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       margin-bottom: 10px;
@@ -449,13 +519,8 @@
       transform: translateY(3px);
       box-shadow: 0 0 0 var(--ink);
     }
-    .key.fn {
-      background: var(--paper);
-    }
-    .key.del {
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .key.fn { background: var(--paper); }
+    .key.del { background: #fee2e2; color: #991b1b; }
     .key.submit {
       background: var(--green);
       color: var(--ink);
@@ -463,7 +528,6 @@
       font-family: "Space Grotesk", sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     /* Results Ticket */
@@ -472,7 +536,7 @@
       border: 2px solid var(--ink);
       box-shadow: 0 5px 0 var(--ink);
       border-radius: 18px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       text-align: center;
       margin-bottom: 16px;
     }
@@ -525,8 +589,13 @@
       <div class="brand-header">
         <div class="brand-badge" id="puzzle-badge">NO. 01 • DAILY MATH</div>
         <h1 class="logo">DaysCartes</h1>
-        <p class="subtitle">Pick your tier. Beat the clock. Earn speed points.</p>
       </div>
+
+      <div class="mascot-row">
+        <div class="mascot-wrap" id="hub-mascot"></div>
+        <div class="speech-bubble" id="hub-quip">"I think, therefore I math."</div>
+      </div>
+
       <div class="tier-list" id="tier-hub"></div>
       <button class="btn btn-accent hidden" id="btn-hub-share">Copy Today's Results</button>
       <div class="toast" id="hub-toast"></div>
@@ -536,7 +605,10 @@
     <div id="screen-game" class="hidden">
       <div class="top-bar">
         <button class="back-btn" id="btn-back" type="button">← Tiers</button>
-        <span class="tier-pill" id="tier-title">Elementary</span>
+        <div class="top-center">
+          <div class="mini-mascot-wrap" id="game-mascot"></div>
+          <span class="tier-pill" id="tier-title">Elementary</span>
+        </div>
         <span class="timer" id="timer">15s</span>
       </div>
 
@@ -582,10 +654,16 @@
 
     <!-- RESULTS SCREEN -->
     <div id="screen-results" class="hidden">
-      <div class="brand-header" style="margin-bottom: 16px;">
+      <div class="brand-header" style="margin-bottom: 12px;">
         <div class="brand-badge" id="result-badge">DAYSCARTES #01</div>
         <h1 class="logo" id="result-tier-title" style="font-size: 1.9rem;">Elementary</h1>
       </div>
+
+      <div class="mascot-row" style="margin-bottom: 14px;">
+        <div class="mascot-wrap" id="result-mascot"></div>
+        <div class="speech-bubble" id="result-quip">"Pure Cartesian perfection!"</div>
+      </div>
+
       <div class="result-card">
         <div class="result-label">Final Score</div>
         <div class="big-score" id="final-score">0</div>
@@ -599,6 +677,81 @@
   </div>
 
   <script>
+    // --- SILLY RENÉ DESCARTES SVG MASCOT ---
+    function getDescartesSVG(mood = "idle") {
+      let eyes = `
+        <circle cx="41" cy="47" r="3.4" fill="#161614"/>
+        <circle cx="59" cy="47" r="3.4" fill="#161614"/>
+        <circle cx="42.2" cy="45.8" r="1.1" fill="#ffffff"/>
+        <circle cx="60.2" cy="45.8" r="1.1" fill="#ffffff"/>
+        <path d="M35 41 Q41 38 46 41" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M54 41 Q59 38 65 41" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>
+      `;
+      let mouth = `<path d="M45 64 Q50 67 55 64" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>`;
+      let extra = "";
+
+      if (mood === "happy") {
+        eyes = `
+          <path d="M36 47 Q41 41 46 47" fill="none" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M54 47 Q59 41 64 47" fill="none" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M43 63 Q50 71 57 63" fill="#161614" stroke="#161614" stroke-width="1.5" stroke-linejoin="round"/>`;
+        extra = `<circle cx="34" cy="54" r="3.2" fill="#f87171" opacity="0.55"/><circle cx="66" cy="54" r="3.2" fill="#f87171" opacity="0.55"/>`;
+      } else if (mood === "oops") {
+        eyes = `
+          <path d="M37 44 L44 50 M44 44 L37 50" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M56 44 L63 50 M63 44 L56 50" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
+        `;
+        mouth = `<ellipse cx="50" cy="65" rx="4" ry="3" fill="#161614"/>`;
+      } else if (mood === "sweat") {
+        eyes = `
+          <circle cx="41" cy="48" r="4.2" fill="#ffffff" stroke="#161614" stroke-width="2"/>
+          <circle cx="59" cy="48" r="4.2" fill="#ffffff" stroke="#161614" stroke-width="2"/>
+          <circle cx="41" cy="48" r="1.8" fill="#161614"/>
+          <circle cx="59" cy="48" r="1.8" fill="#161614"/>
+        `;
+        mouth = `<path d="M44 66 Q50 62 56 66" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>`;
+        extra = `<path d="M72 34 Q76 41 72 44 Q68 41 72 34 Z" fill="#38bdf8" stroke="#161614" stroke-width="1.6"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="René Descartes mascot">
+          <!-- Wavy 17th-century bob hair (back) -->
+          <path d="M22 44 C18 66, 14 78, 24 84 C30 88, 36 82, 36 74 L64 74 C64 82, 70 88, 76 84 C86 78, 82 66, 78 44 C76 22, 66 14, 50 14 C34 14, 24 22, 22 44 Z"
+                fill="#292524" stroke="#161614" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Black doublet / shoulders -->
+          <path d="M24 98 C26 82, 36 76, 50 76 C64 76, 74 82, 76 98 Z"
+                fill="#161614" stroke="#161614" stroke-width="3"/>
+          <!-- Iconic white Dutch collar -->
+          <path d="M34 78 L50 88 L43 96 L29 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M66 78 L50 88 L57 96 L71 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Face -->
+          <rect x="30" y="27" width="40" height="47" rx="19" fill="#fde4c8" stroke="#161614" stroke-width="3"/>
+          <!-- Parted bangs -->
+          <path d="M28 40 C30 24, 42 20, 50 25 C58 20, 70 24, 72 40 C66 33, 56 32, 50 36 C44 32, 34 33, 28 40 Z"
+                fill="#292524" stroke="#161614" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Silly nose -->
+          <path d="M50 47 L48 54 L52 54" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Eyes -->
+          ${eyes}
+          <!-- Classic thin French mustache -->
+          <path d="M38 59 Q44 55 50 58 Q56 55 62 59" fill="none" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Mouth -->
+          ${mouth}
+          <!-- Little soul patch / goatee -->
+          <polygon points="47.5,69 52.5,69 50,73" fill="#161614"/>
+          ${extra}
+        </svg>
+      `;
+    }
+
+    const HUB_QUIPS = [
+      '"I think, therefore I math."',
+      '"Pick a tier. No calculators, mon ami!"',
+      '"I invented the grid—use the scratchpad!"',
+      '"Speed + accuracy = Cartesian glory."'
+    ];
+
     const PUZZLE = {
       number: 1,
       date: new Date().toISOString().slice(0, 10),
@@ -674,12 +827,25 @@
     let totalTimeUsed = 0;
     let lastResult = null;
     let showRetryMsg = false;
+    let mascotTimeout = null;
 
     const screens = {
       start: document.getElementById("screen-start"),
       game: document.getElementById("screen-game"),
       results: document.getElementById("screen-results")
     };
+
+    function setGameMascot(mood, tempMs = 0) {
+      const el = document.getElementById("game-mascot");
+      el.className = "mini-mascot-wrap" + (mood !== "idle" ? ` ${mood}` : "");
+      el.innerHTML = getDescartesSVG(mood);
+      clearTimeout(mascotTimeout);
+      if (tempMs > 0) {
+        mascotTimeout = setTimeout(() => {
+          setGameMascot(timeLeft <= 5 ? "sweat" : "idle");
+        }, tempMs);
+      }
+    }
 
     // --- SCRATCHPAD LOGIC ---
     const canvas = document.getElementById("whiteboard");
@@ -769,6 +935,9 @@
     }
 
     function renderHub() {
+      document.getElementById("hub-mascot").innerHTML = getDescartesSVG("idle");
+      document.getElementById("hub-quip").textContent = HUB_QUIPS[Math.floor(Math.random() * HUB_QUIPS.length)];
+
       const hub = document.getElementById("tier-hub");
       hub.innerHTML = "";
 
@@ -808,6 +977,7 @@
 
       const tier = PUZZLE.tiers[activeTierIdx];
       document.getElementById("tier-title").textContent = tier.name;
+      setGameMascot("idle");
       showScreen("game");
       resizeBoard();
       startQuestion();
@@ -829,11 +999,13 @@
       timerId = setInterval(() => {
         timeLeft--;
         updateTimerDisplay();
+        if (timeLeft === 5) setGameMascot("sweat");
         if (timeLeft <= 0) {
           clearInterval(timerId);
           totalTimeUsed += tier.qTimeLimit;
           tierOutcomes.push(false);
           flashBox("flash-red");
+          setGameMascot("oops", 500);
           advanceQuestion();
         }
       }, 1000);
@@ -929,11 +1101,13 @@
         tierOutcomes.push(true);
         flashBox("flash-green");
         showPointsPop(earned);
+        setGameMascot("happy", 550);
         advanceQuestion();
       } else {
         currentInput = "";
         showRetryMsg = true;
         flashBox("flash-red");
+        setGameMascot("oops", 550);
         updateInputDisplay();
         triggerShake();
       }
@@ -966,6 +1140,14 @@
       savedResults[tier.id] = lastResult;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
 
+      const mood = correctCount >= 4 ? "happy" : correctCount >= 2 ? "idle" : "sweat";
+      const quip =
+        correctCount === 5 ? '"Magnifique! Pure Cartesian perfection!"' :
+        correctCount >= 3 ? '"Tres bien! Your coordinates are aligned."' :
+        '"Even I needed scratch paper. Run it back!"';
+
+      document.getElementById("result-mascot").innerHTML = getDescartesSVG(mood);
+      document.getElementById("result-quip").textContent = quip;
       document.getElementById("result-tier-title").textContent = tier.name;
       document.getElementById("final-score").textContent = tierScore.toLocaleString();
       document.getElementById("result-pills").innerHTML = `
