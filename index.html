@@ -280,4 +280,304 @@
             { q: "If f(x) = 2x² − 3, find f(4)", a: "29" },
             { q: "log₂(32) = ?", a: "5" },
             { q: "Hypotenuse of right triangle with legs 5 & 12", a: "13" },
-            { q: "Slope through (2, 3
+            { q: "Slope through (2, 3) and (6, 11)", a: "2" }
+          ]
+        },
+        {
+          name: "College",
+          timeLimit: 180,
+          basePts: 400,
+          questions: [
+            { q: "Derivative of f(x) = x³ − 4x at x = 2", a: "8" },
+            { q: "Evaluate ∫₀² 3x² dx", a: "8" },
+            { q: "Determinant of [[3, 2], [1, 4]]", a: "10" },
+            { q: "lim (x→3) of (x² − 9) / (x − 3)", a: "6" },
+            { q: "Ways to choose 2 items from 6 (6C2)", a: "15" }
+          ]
+        }
+      ]
+    };
+
+    let tierIdx = 0;
+    let qIdx = 0;
+    let currentInput = "";
+    let timeLeft = 0;
+    let timerId = null;
+    let tierOutcomes = [];
+    let allResults = [];
+
+    const screens = {
+      start: document.getElementById("screen-start"),
+      game: document.getElementById("screen-game"),
+      breather: document.getElementById("screen-breather"),
+      results: document.getElementById("screen-results")
+    };
+
+    // --- WHITEBOARD LOGIC ---
+    const canvas = document.getElementById("whiteboard");
+    const ctx = canvas.getContext("2d");
+    let isDrawing = false;
+
+    function resizeBoard() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#0f172a";
+    }
+
+    function clearBoard() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const pos = getPointerPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function stopDrawing() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener("pointerup", stopDrawing);
+    canvas.addEventListener("pointercancel", stopDrawing);
+
+    document.getElementById("btn-clear-board").addEventListener("click", clearBoard);
+
+    document.getElementById("btn-toggle-board").addEventListener("click", (e) => {
+      const isHidden = canvas.classList.toggle("hidden");
+      e.target.textContent = isHidden ? "Show" : "Hide";
+      if (!isHidden) resizeBoard();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!screens.game.classList.contains("hidden") && !canvas.classList.contains("hidden")) {
+        resizeBoard();
+      }
+    });
+
+    // --- GAME LOGIC ---
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}:${s.toString().padStart(2, "0")}` : `${s}s`;
+    }
+
+    function startTier(idx) {
+      tierIdx = idx;
+      qIdx = 0;
+      currentInput = "";
+      tierOutcomes = [];
+      const tier = PUZZLE.tiers[tierIdx];
+      timeLeft = tier.timeLimit;
+
+      document.getElementById("tier-title").textContent = tier.name;
+      updateTimerDisplay();
+      showScreen("game");
+      resizeBoard();
+      renderQuestion();
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          while (tierOutcomes.length < tier.questions.length) tierOutcomes.push(false);
+          finishTier();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timer");
+      el.textContent = formatTime(timeLeft);
+      el.classList.toggle("low", timeLeft <= 10);
+    }
+
+    function renderQuestion() {
+      const tier = PUZZLE.tiers[tierIdx];
+      document.getElementById("question-box").textContent = tier.questions[qIdx].q;
+      clearBoard();
+      updateInputDisplay();
+
+      const dots = document.getElementById("progress-dots");
+      dots.innerHTML = "";
+      for (let i = 0; i < tier.questions.length; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        if (i < tierOutcomes.length) d.classList.add(tierOutcomes[i] ? "correct" : "wrong");
+        else if (i === qIdx) d.classList.add("active");
+        dots.appendChild(d);
+      }
+    }
+
+    function updateInputDisplay() {
+      const el = document.getElementById("answer-display");
+      if (!currentInput) {
+        el.textContent = "Type your answer";
+        el.classList.add("empty");
+      } else {
+        el.textContent = currentInput;
+        el.classList.remove("empty");
+      }
+    }
+
+    function handleKey(key) {
+      if (screens.game.classList.contains("hidden")) return;
+      if (key === "DEL") {
+        currentInput = currentInput.slice(0, -1);
+        updateInputDisplay();
+      } else if (key === "ENTER") {
+        submitAnswer();
+      } else if (currentInput.length < 10) {
+        currentInput += key;
+        updateInputDisplay();
+      }
+    }
+
+    function submitAnswer() {
+      if (!currentInput) return;
+      const tier = PUZZLE.tiers[tierIdx];
+      const correct = currentInput.trim() === tier.questions[qIdx].a;
+      tierOutcomes.push(correct);
+
+      const box = document.getElementById("question-box");
+      box.classList.add(correct ? "flash-green" : "flash-red");
+      setTimeout(() => box.classList.remove("flash-green", "flash-red"), 180);
+
+      currentInput = "";
+      qIdx++;
+      if (qIdx >= tier.questions.length) {
+        clearInterval(timerId);
+        clearBoard();
+        finishTier();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function finishTier() {
+      const tier = PUZZLE.tiers[tierIdx];
+      const correctCount = tierOutcomes.filter(Boolean).length;
+      const timeUsed = tier.timeLimit - timeLeft;
+
+      let score = correctCount * tier.basePts;
+      if (correctCount >= 4) score += timeLeft * 5;
+      if (correctCount === 5) score += 150;
+
+      allResults.push({
+        name: tier.name,
+        correct: correctCount,
+        total: tier.questions.length,
+        timeUsed,
+        score
+      });
+
+      if (tierIdx < PUZZLE.tiers.length - 1) {
+        document.getElementById("breather-title").textContent = `${tier.name} Complete`;
+        document.getElementById("breather-score").textContent = `+${score.toLocaleString()}`;
+        document.getElementById("breather-details").textContent = `${correctCount}/5 correct • ${formatTime(timeUsed)} used`;
+        document.getElementById("btn-next-tier").textContent = `Start ${PUZZLE.tiers[tierIdx + 1].name}`;
+        showScreen("breather");
+      } else {
+        showResults();
+      }
+    }
+
+    function getEmoji(correct) {
+      if (correct === 5) return "🟢";
+      if (correct >= 3) return "🟡";
+      return "🔴";
+    }
+
+    function showResults() {
+      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
+      document.getElementById("final-score").textContent = totalScore.toLocaleString();
+
+      const breakdown = document.getElementById("final-breakdown");
+      breakdown.innerHTML = allResults.map(r => `
+        <div class="summary-row">
+          <span>${getEmoji(r.correct)} ${r.name}</span>
+          <span><strong>${r.correct}/${r.total}</strong> (${formatTime(r.timeUsed)})</span>
+        </div>
+      `).join("");
+
+      localStorage.setItem(`dayscartes_${PUZZLE.date}`, JSON.stringify({ totalScore, allResults }));
+      showScreen("results");
+    }
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      allResults = [];
+      startTier(0);
+    });
+
+    document.getElementById("btn-next-tier").addEventListener("click", () => startTier(tierIdx + 1));
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      allResults = [];
+      showScreen("start");
+    });
+
+    document.getElementById("btn-share").addEventListener("click", () => {
+      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
+      const lines = [
+        `DaysCartes #${PUZZLE.number}`,
+        ...allResults.map(r => `${getEmoji(r.correct)} ${r.name}: ${r.correct}/${r.total} (${formatTime(r.timeUsed)})`),
+        `Score: ${totalScore.toLocaleString()} | ${window.location.href}`
+      ];
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const toast = document.getElementById("toast");
+        toast.textContent = "Copied to clipboard!";
+        setTimeout(() => toast.textContent = "", 2500);
+      });
+    });
+
+    document.querySelectorAll(".key").forEach(btn => {
+      btn.addEventListener("click", () => handleKey(btn.dataset.key));
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key >= "0" && e.key <= "9") handleKey(e.key);
+      else if (e.key === "-" || e.key === "/" || e.key === ".") handleKey(e.key);
+      else if (e.key === "Backspace") handleKey("DEL");
+      else if (e.key === "Enter") handleKey("ENTER");
+    });
+  </script>
+</body>
+</html>
