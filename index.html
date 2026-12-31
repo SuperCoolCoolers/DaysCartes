@@ -2,10 +2,450 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Math Ladder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DaysCartes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      touch-action: manipulation;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .hidden { display: none !important; }
+    h1 { font-size: 1.75rem; text-align: center; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); text-align: center; font-size: 0.95rem; margin-bottom: 24px; }
+    .tier-list { display: grid; gap: 10px; margin-bottom: 24px; }
+    .tier-pill {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15, 23, 42, 0.6); padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 0.95rem;
+    }
+    .tier-pill span:last-child { color: var(--muted); font-size: 0.85rem; }
+    .btn {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #0f172a; transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-secondary { background: var(--border); color: var(--text); margin-top: 10px; }
+
+    /* Game Screen */
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; font-weight: 600; font-size: 0.95rem;
+    }
+    .timer {
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      padding: 6px 12px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    }
+    .timer.low { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+    .progress-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
+    .dot { width: 28px; height: 6px; border-radius: 4px; background: var(--border); }
+    .dot.correct { background: var(--green); }
+    .dot.wrong { background: var(--red); }
+    .dot.active { background: var(--accent); }
+
+    .question-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px 16px; text-align: center; min-height: 110px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; font-weight: 600; line-height: 1.4; margin-bottom: 14px;
+      transition: border-color 0.15s;
+    }
+    .question-box.flash-green { border-color: var(--green); }
+    .question-box.flash-red { border-color: var(--red); }
+
+    .answer-display {
+      background: var(--bg); border: 2px solid var(--border); border-radius: 12px;
+      height: 54px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 14px;
+      color: var(--text);
+    }
+    .answer-display.empty { color: var(--muted); font-size: 1rem; font-weight: 500; }
+
+    .numpad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .key {
+      background: #334155; color: var(--text); border: none; border-radius: 12px;
+      padding: 16px 0; font-size: 1.25rem; font-weight: 600; cursor: pointer;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .key:active { background: #475569; }
+    .key.submit { background: var(--green); color: #052e16; grid-column: span 2; font-weight: 800; }
+    .key.del { background: #475569; }
+
+    /* Breather & Results */
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 20px; text-align: center;
+    }
+    .big-score { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .summary-row {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px solid var(--border); font-size: 0.95rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .toast {
+      text-align: center; color: var(--green); font-size: 0.9rem;
+      font-weight: 600; margin-top: 10px; min-height: 20px;
+    }
+  </style>
 </head>
 <body>
-  <h1>Daily Math Ladder is Live</h1>
+  <div class="app">
+    <!-- START SCREEN -->
+    <div id="screen-start">
+      <h1>DaysCartes</h1>
+      <p class="subtitle" id="puzzle-meta">Puzzle #1 • 4 Tiers • 5 Questions Each</p>
+      <div class="tier-list">
+        <div class="tier-pill"><span>🟢 Elementary</span><span>60s • 100 pts/q</span></div>
+        <div class="tier-pill"><span>🟡 Middle School</span><span>90s • 200 pts/q</span></div>
+        <div class="tier-pill"><span>🟠 High School</span><span>2m • 300 pts/q</span></div>
+        <div class="tier-pill"><span>🔴 College</span><span>3m • 400 pts/q</span></div>
+      </div>
+      <button class="btn" id="btn-start">Start Elementary</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="screen-game" class="hidden">
+      <div class="top-bar">
+        <span id="tier-title">Elementary</span>
+        <span class="timer" id="timer">1:00</span>
+      </div>
+      <div class="progress-dots" id="progress-dots"></div>
+      <div class="question-box" id="question-box">27 + 45 = ?</div>
+      <div class="answer-display empty" id="answer-display">Type your answer</div>
+      <div class="numpad">
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="-">-</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key="/">/</button>
+        <button class="key del" data-key="DEL">⌫</button>
+        <button class="key submit" data-key="ENTER">Submit</button>
+      </div>
+    </div>
+
+    <!-- BETWEEN-TIER SCREEN -->
+    <div id="screen-breather" class="hidden">
+      <h1 id="breather-title">Elementary Complete</h1>
+      <p class="subtitle" id="breather-sub">Nice work—catch your breath.</p>
+      <div class="stat-card">
+        <div style="color: var(--muted); font-size: 0.9rem;">Tier Score</div>
+        <div class="big-score" id="breather-score">+650</div>
+        <div id="breather-details" style="color: var(--muted); font-size: 0.9rem;">5/5 correct • 18s used</div>
+      </div>
+      <button class="btn" id="btn-next-tier">Start Middle School</button>
+    </div>
+
+    <!-- FINAL RESULTS SCREEN -->
+    <div id="screen-results" class="hidden">
+      <h1>DaysCartes Complete</h1>
+      <p class="subtitle" id="results-meta">DaysCartes #1</p>
+      <div class="stat-card">
+        <div style="color: var(--muted); font-size: 0.9rem;">Total Score</div>
+        <div class="big-score" id="final-score">0</div>
+      </div>
+      <div class="stat-card" id="final-breakdown" style="text-align: left;"></div>
+      <button class="btn" id="btn-share">Copy Results</button>
+      <button class="btn btn-secondary" id="btn-replay">Play Again (Test Mode)</button>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    const PUZZLE = {
+      number: 1,
+      date: new Date().toISOString().slice(0, 10),
+      tiers: [
+        {
+          name: "Elementary",
+          timeLimit: 60,
+          basePts: 100,
+          questions: [
+            { q: "27 + 45 = ?", a: "72" },
+            { q: "7 × 8 = ?", a: "56" },
+            { q: "100 − 37 = ?", a: "63" },
+            { q: "144 ÷ 12 = ?", a: "12" },
+            { q: "3/4 + 1/4 = ?", a: "1" }
+          ]
+        },
+        {
+          name: "Middle School",
+          timeLimit: 90,
+          basePts: 200,
+          questions: [
+            { q: "Solve for x: 3x − 7 = 14", a: "7" },
+            { q: "What is 15% of 80?", a: "12" },
+            { q: "Area of a triangle: base 10, height 6", a: "30" },
+            { q: "Evaluate: 2³ + 4 × 3", a: "20" },
+            { q: "−12 + 19 = ?", a: "7" }
+          ]
+        },
+        {
+          name: "High School",
+          timeLimit: 120,
+          basePts: 300,
+          questions: [
+            { q: "Larger root of x² − 9x + 20 = 0", a: "5" },
+            { q: "If f(x) = 2x² − 3, find f(4)", a: "29" },
+            { q: "log₂(32) = ?", a: "5" },
+            { q: "Hypotenuse of right triangle with legs 5 & 12", a: "13" },
+            { q: "Slope through (2, 3) and (6, 11)", a: "2" }
+          ]
+        },
+        {
+          name: "College",
+          timeLimit: 180,
+          basePts: 400,
+          questions: [
+            { q: "Derivative of f(x) = x³ − 4x at x = 2", a: "8" },
+            { q: "Evaluate ∫₀² 3x² dx", a: "8" },
+            { q: "Determinant of [[3, 2], [1, 4]]", a: "10" },
+            { q: "lim (x→3) of (x² − 9) / (x − 3)", a: "6" },
+            { q: "Ways to choose 2 items from 6 (6C2)", a: "15" }
+          ]
+        }
+      ]
+    };
+
+    let tierIdx = 0;
+    let qIdx = 0;
+    let currentInput = "";
+    let timeLeft = 0;
+    let timerId = null;
+    let tierOutcomes = [];
+    let allResults = [];
+
+    const screens = {
+      start: document.getElementById("screen-start"),
+      game: document.getElementById("screen-game"),
+      breather: document.getElementById("screen-breather"),
+      results: document.getElementById("screen-results")
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}:${s.toString().padStart(2, "0")}` : `${s}s`;
+    }
+
+    function startTier(idx) {
+      tierIdx = idx;
+      qIdx = 0;
+      currentInput = "";
+      tierOutcomes = [];
+      const tier = PUZZLE.tiers[tierIdx];
+      timeLeft = tier.timeLimit;
+
+      document.getElementById("tier-title").textContent = tier.name;
+      updateTimerDisplay();
+      renderQuestion();
+      showScreen("game");
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          while (tierOutcomes.length < tier.questions.length) tierOutcomes.push(false);
+          finishTier();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timer");
+      el.textContent = formatTime(timeLeft);
+      el.classList.toggle("low", timeLeft <= 10);
+    }
+
+    function renderQuestion() {
+      const tier = PUZZLE.tiers[tierIdx];
+      document.getElementById("question-box").textContent = tier.questions[qIdx].q;
+      updateInputDisplay();
+
+      const dots = document.getElementById("progress-dots");
+      dots.innerHTML = "";
+      for (let i = 0; i < tier.questions.length; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        if (i < tierOutcomes.length) d.classList.add(tierOutcomes[i] ? "correct" : "wrong");
+        else if (i === qIdx) d.classList.add("active");
+        dots.appendChild(d);
+      }
+    }
+
+    function updateInputDisplay() {
+      const el = document.getElementById("answer-display");
+      if (!currentInput) {
+        el.textContent = "Type your answer";
+        el.classList.add("empty");
+      } else {
+        el.textContent = currentInput;
+        el.classList.remove("empty");
+      }
+    }
+
+    function handleKey(key) {
+      if (screens.game.classList.contains("hidden")) return;
+      if (key === "DEL") {
+        currentInput = currentInput.slice(0, -1);
+        updateInputDisplay();
+      } else if (key === "ENTER") {
+        submitAnswer();
+      } else if (currentInput.length < 10) {
+        currentInput += key;
+        updateInputDisplay();
+      }
+    }
+
+    function submitAnswer() {
+      if (!currentInput) return;
+      const tier = PUZZLE.tiers[tierIdx];
+      const correct = currentInput.trim() === tier.questions[qIdx].a;
+      tierOutcomes.push(correct);
+
+      const box = document.getElementById("question-box");
+      box.classList.add(correct ? "flash-green" : "flash-red");
+      setTimeout(() => box.classList.remove("flash-green", "flash-red"), 180);
+
+      currentInput = "";
+      qIdx++;
+      if (qIdx >= tier.questions.length) {
+        clearInterval(timerId);
+        finishTier();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function finishTier() {
+      const tier = PUZZLE.tiers[tierIdx];
+      const correctCount = tierOutcomes.filter(Boolean).length;
+      const timeUsed = tier.timeLimit - timeLeft;
+
+      let score = correctCount * tier.basePts;
+      if (correctCount >= 4) score += timeLeft * 5;
+      if (correctCount === 5) score += 150;
+
+      allResults.push({
+        name: tier.name,
+        correct: correctCount,
+        total: tier.questions.length,
+        timeUsed,
+        score
+      });
+
+      if (tierIdx < PUZZLE.tiers.length - 1) {
+        document.getElementById("breather-title").textContent = `${tier.name} Complete`;
+        document.getElementById("breather-score").textContent = `+${score.toLocaleString()}`;
+        document.getElementById("breather-details").textContent = `${correctCount}/5 correct • ${formatTime(timeUsed)} used`;
+        document.getElementById("btn-next-tier").textContent = `Start ${PUZZLE.tiers[tierIdx + 1].name}`;
+        showScreen("breather");
+      } else {
+        showResults();
+      }
+    }
+
+    function getEmoji(correct) {
+      if (correct === 5) return "🟢";
+      if (correct >= 3) return "🟡";
+      return "🔴";
+    }
+
+    function showResults() {
+      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
+      document.getElementById("final-score").textContent = totalScore.toLocaleString();
+
+      const breakdown = document.getElementById("final-breakdown");
+      breakdown.innerHTML = allResults.map(r => `
+        <div class="summary-row">
+          <span>${getEmoji(r.correct)} ${r.name}</span>
+          <span><strong>${r.correct}/${r.total}</strong> (${formatTime(r.timeUsed)})</span>
+        </div>
+      `).join("");
+
+      localStorage.setItem(`dayscartes_${PUZZLE.date}`, JSON.stringify({ totalScore, allResults }));
+      showScreen("results");
+    }
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      allResults = [];
+      startTier(0);
+    });
+
+    document.getElementById("btn-next-tier").addEventListener("click", () => startTier(tierIdx + 1));
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      allResults = [];
+      showScreen("start");
+    });
+
+    document.getElementById("btn-share").addEventListener("click", () => {
+      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
+      const lines = [
+        `DaysCartes #${PUZZLE.number}`,
+        ...allResults.map(r => `${getEmoji(r.correct)} ${r.name}: ${r.correct}/${r.total} (${formatTime(r.timeUsed)})`),
+        `Score: ${totalScore.toLocaleString()} | ${window.location.href}`
+      ];
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const toast = document.getElementById("toast");
+        toast.textContent = "Copied to clipboard!";
+        setTimeout(() => toast.textContent = "", 2500);
+      });
+    });
+
+    document.querySelectorAll(".key").forEach(btn => {
+      btn.addEventListener("click", () => handleKey(btn.dataset.key));
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key >= "0" && e.key <= "9") handleKey(e.key);
+      else if (e.key === "-" || e.key === "/" || e.key === ".") handleKey(e.key);
+      else if (e.key === "Backspace") handleKey("DEL");
+      else if (e.key === "Enter") handleKey("ENTER");
+    });
+  </script>
 </body>
 </html>
