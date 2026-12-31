@@ -39,17 +39,40 @@
     }
     .hidden { display: none !important; }
     h1 { font-size: 1.75rem; text-align: center; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); text-align: center; font-size: 0.95rem; margin-bottom: 24px; }
-    .tier-list { display: grid; gap: 10px; margin-bottom: 24px; }
-    .tier-pill {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(15, 23, 42, 0.6); padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 0.95rem;
+    .subtitle { color: var(--muted); text-align: center; font-size: 0.92rem; margin-bottom: 20px; }
+
+    /* Tier Hub */
+    .tier-list { display: grid; gap: 10px; margin-bottom: 18px; }
+    .tier-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
     }
-    .tier-pill span:last-child { color: var(--muted); font-size: 0.85rem; }
+    .tier-card:hover { border-color: var(--accent); }
+    .tier-card:active { transform: scale(0.99); }
+    .tier-card.done { border-color: rgba(34, 197, 94, 0.5); }
+    .tier-name { font-size: 1.05rem; font-weight: 700; display: block; margin-bottom: 3px; }
+    .tier-meta { color: var(--muted); font-size: 0.82rem; }
+    .tier-status {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+    }
+    .tier-status.done { color: var(--green); }
+
     .btn {
-      width: 100%; padding: 15px; border: none; border-radius: 12px;
-      font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
       background: var(--accent); color: #0f172a; transition: opacity 0.15s;
     }
     .btn:active { opacity: 0.85; }
@@ -59,6 +82,10 @@
     .top-bar {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px; font-weight: 600; font-size: 0.95rem;
+    }
+    .back-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 4px 0;
     }
     .timer {
       background: rgba(56, 189, 248, 0.15); color: var(--accent);
@@ -90,50 +117,31 @@
       background: #0f172a;
     }
     .board-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
     }
-    .board-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .board-actions { display: flex; gap: 6px; }
     .board-btn {
-      background: var(--border);
-      color: var(--text);
-      border: none;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--border); color: var(--text); border: none;
+      border-radius: 6px; padding: 4px 10px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer;
     }
-    .board-btn:active { opacity: 0.8; }
     #whiteboard {
-      display: block;
-      width: 100%;
-      height: 135px;
-      background: #f8fafc;
-      touch-action: none;
-      cursor: crosshair;
+      display: block; width: 100%; height: 135px;
+      background: #f8fafc; touch-action: none; cursor: crosshair;
     }
 
     .answer-display {
       background: var(--bg); border: 2px solid var(--border); border-radius: 12px;
       height: 48px; display: flex; align-items: center; justify-content: center;
       font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px;
-      color: var(--text);
+      color: var(--text); transition: border-color 0.15s;
     }
     .answer-display.empty { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    .answer-display.retry { border-color: var(--red); color: var(--red); font-size: 0.95rem; font-weight: 600; }
 
-    .numpad {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
-    }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .key {
       background: #334155; color: var(--text); border: none; border-radius: 11px;
       padding: 13px 0; font-size: 1.2rem; font-weight: 600; cursor: pointer;
@@ -143,17 +151,12 @@
     .key.submit { background: var(--green); color: #052e16; grid-column: span 2; font-weight: 800; }
     .key.del { background: #475569; }
 
-    /* Breather & Results */
+    /* Results */
     .stat-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 20px; text-align: center;
+      padding: 18px; margin-bottom: 16px; text-align: center;
     }
-    .big-score { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
-    .summary-row {
-      display: flex; justify-content: space-between; padding: 10px 0;
-      border-bottom: 1px solid var(--border); font-size: 0.95rem;
-    }
-    .summary-row:last-child { border-bottom: none; }
+    .big-score { font-size: 2.6rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
     .toast {
       text-align: center; color: var(--green); font-size: 0.9rem;
       font-weight: 600; margin-top: 10px; min-height: 20px;
@@ -162,27 +165,24 @@
 </head>
 <body>
   <div class="app">
-    <!-- START SCREEN -->
+    <!-- START / HUB SCREEN -->
     <div id="screen-start">
       <h1>DaysCartes</h1>
-      <p class="subtitle" id="puzzle-meta">Puzzle #1 • 4 Tiers • 5 Questions Each</p>
-      <div class="tier-list">
-        <div class="tier-pill"><span>🟢 Elementary</span><span>60s • 100 pts/q</span></div>
-        <div class="tier-pill"><span>🟡 Middle School</span><span>90s • 200 pts/q</span></div>
-        <div class="tier-pill"><span>🟠 High School</span><span>2m • 300 pts/q</span></div>
-        <div class="tier-pill"><span>🔴 College</span><span>3m • 400 pts/q</span></div>
-      </div>
-      <button class="btn" id="btn-start">Start Elementary</button>
+      <p class="subtitle" id="puzzle-meta">Puzzle #1 • Pick any tier to play</p>
+      <div class="tier-list" id="tier-hub"></div>
+      <button class="btn hidden" id="btn-hub-share">Copy Today's Results</button>
+      <div class="toast" id="hub-toast"></div>
     </div>
 
     <!-- GAME SCREEN -->
     <div id="screen-game" class="hidden">
       <div class="top-bar">
+        <button class="back-btn" id="btn-back" type="button">← Tiers</button>
         <span id="tier-title">Elementary</span>
-        <span class="timer" id="timer">1:00</span>
+        <span class="timer" id="timer">15s</span>
       </div>
       <div class="progress-dots" id="progress-dots"></div>
-      <div class="question-box" id="question-box">27 + 45 = ?</div>
+      <div class="question-box" id="question-box"></div>
 
       <!-- WHITEBOARD -->
       <div class="board-container">
@@ -215,29 +215,18 @@
       </div>
     </div>
 
-    <!-- BETWEEN-TIER SCREEN -->
-    <div id="screen-breather" class="hidden">
-      <h1 id="breather-title">Elementary Complete</h1>
-      <p class="subtitle" id="breather-sub">Nice work—catch your breath.</p>
-      <div class="stat-card">
-        <div style="color: var(--muted); font-size: 0.9rem;">Tier Score</div>
-        <div class="big-score" id="breather-score">+650</div>
-        <div id="breather-details" style="color: var(--muted); font-size: 0.9rem;">5/5 correct • 18s used</div>
-      </div>
-      <button class="btn" id="btn-next-tier">Start Middle School</button>
-    </div>
-
-    <!-- FINAL RESULTS SCREEN -->
+    <!-- SINGLE-TIER RESULTS SCREEN -->
     <div id="screen-results" class="hidden">
-      <h1>DaysCartes Complete</h1>
-      <p class="subtitle" id="results-meta">DaysCartes #1</p>
+      <h1 id="result-tier-title">Elementary Complete</h1>
+      <p class="subtitle" id="result-meta">DaysCartes #1</p>
       <div class="stat-card">
-        <div style="color: var(--muted); font-size: 0.9rem;">Total Score</div>
+        <div style="color: var(--muted); font-size: 0.9rem;">Your Score</div>
         <div class="big-score" id="final-score">0</div>
+        <div id="result-details" style="color: var(--muted); font-size: 0.95rem;">5/5 correct • 18s used</div>
       </div>
-      <div class="stat-card" id="final-breakdown" style="text-align: left;"></div>
       <button class="btn" id="btn-share">Copy Results</button>
-      <button class="btn btn-secondary" id="btn-replay">Play Again (Test Mode)</button>
+      <button class="btn btn-secondary" id="btn-to-hub">Back to All Tiers</button>
+      <button class="btn btn-secondary" id="btn-replay">Replay Tier</button>
       <div class="toast" id="toast"></div>
     </div>
   </div>
@@ -248,8 +237,10 @@
       date: new Date().toISOString().slice(0, 10),
       tiers: [
         {
+          id: "elementary",
+          icon: "🟢",
           name: "Elementary",
-          timeLimit: 60,
+          qTimeLimit: 15,
           basePts: 100,
           questions: [
             { q: "27 + 45 = ?", a: "72" },
@@ -260,8 +251,10 @@
           ]
         },
         {
+          id: "middle",
+          icon: "🟡",
           name: "Middle School",
-          timeLimit: 90,
+          qTimeLimit: 25,
           basePts: 200,
           questions: [
             { q: "Solve for x: 3x − 7 = 14", a: "7" },
@@ -272,8 +265,10 @@
           ]
         },
         {
+          id: "high",
+          icon: "🟠",
           name: "High School",
-          timeLimit: 120,
+          qTimeLimit: 40,
           basePts: 300,
           questions: [
             { q: "Larger root of x² − 9x + 20 = 0", a: "5" },
@@ -284,8 +279,10 @@
           ]
         },
         {
+          id: "college",
+          icon: "🔴",
           name: "College",
-          timeLimit: 180,
+          qTimeLimit: 60,
           basePts: 400,
           questions: [
             { q: "Derivative of f(x) = x³ − 4x at x = 2", a: "8" },
@@ -298,18 +295,22 @@
       ]
     };
 
-    let tierIdx = 0;
+    const STORAGE_KEY = `dayscartes_v3_${PUZZLE.date}`;
+    let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let activeTierIdx = 0;
     let qIdx = 0;
     let currentInput = "";
     let timeLeft = 0;
     let timerId = null;
     let tierOutcomes = [];
-    let allResults = [];
+    let tierScore = 0;
+    let totalTimeUsed = 0;
+    let lastResult = null;
+    let showRetryMsg = false;
 
     const screens = {
       start: document.getElementById("screen-start"),
       game: document.getElementById("screen-game"),
-      breather: document.getElementById("screen-breather"),
       results: document.getElementById("screen-results")
     };
 
@@ -338,10 +339,7 @@
 
     function getPointerPos(e) {
       const rect = canvas.getBoundingClientRect();
-      return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
-      };
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
     }
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -371,7 +369,6 @@
 
     canvas.addEventListener("pointerup", stopDrawing);
     canvas.addEventListener("pointercancel", stopDrawing);
-
     document.getElementById("btn-clear-board").addEventListener("click", clearBoard);
 
     document.getElementById("btn-toggle-board").addEventListener("click", (e) => {
@@ -398,19 +395,65 @@
       return m > 0 ? `${m}:${s.toString().padStart(2, "0")}` : `${s}s`;
     }
 
+    function getEmoji(correct) {
+      if (correct === 5) return "🟢";
+      if (correct >= 3) return "🟡";
+      return "🔴";
+    }
+
+    function renderHub() {
+      const hub = document.getElementById("tier-hub");
+      hub.innerHTML = "";
+
+      PUZZLE.tiers.forEach((tier, idx) => {
+        const res = savedResults[tier.id];
+        const btn = document.createElement("button");
+        btn.className = `tier-card${res ? " done" : ""}`;
+        btn.innerHTML = `
+          <div>
+            <span class="tier-name">${tier.icon} ${tier.name}</span>
+            <span class="tier-meta">${tier.qTimeLimit}s per question • 5 questions</span>
+          </div>
+          <div class="tier-status${res ? " done" : ""}">
+            ${res ? `${res.correct}/${res.total} • ${res.score.toLocaleString()} pts` : "Play →"}
+          </div>
+        `;
+        btn.addEventListener("click", () => startTier(idx));
+        hub.appendChild(btn);
+      });
+
+      const hasAny = Object.keys(savedResults).length > 0;
+      document.getElementById("btn-hub-share").classList.toggle("hidden", !hasAny);
+      showScreen("start");
+    }
+
     function startTier(idx) {
-      tierIdx = idx;
+      activeTierIdx = idx;
       qIdx = 0;
       currentInput = "";
       tierOutcomes = [];
-      const tier = PUZZLE.tiers[tierIdx];
-      timeLeft = tier.timeLimit;
+      tierScore = 0;
+      totalTimeUsed = 0;
+      showRetryMsg = false;
 
+      const tier = PUZZLE.tiers[activeTierIdx];
       document.getElementById("tier-title").textContent = tier.name;
-      updateTimerDisplay();
       showScreen("game");
       resizeBoard();
-      renderQuestion();
+      startQuestion();
+    }
+
+    function startQuestion() {
+      const tier = PUZZLE.tiers[activeTierIdx];
+      timeLeft = tier.qTimeLimit;
+      currentInput = "";
+      showRetryMsg = false;
+
+      document.getElementById("question-box").textContent = tier.questions[qIdx].q;
+      clearBoard();
+      updateInputDisplay();
+      updateTimerDisplay();
+      renderDots();
 
       clearInterval(timerId);
       timerId = setInterval(() => {
@@ -418,24 +461,16 @@
         updateTimerDisplay();
         if (timeLeft <= 0) {
           clearInterval(timerId);
-          while (tierOutcomes.length < tier.questions.length) tierOutcomes.push(false);
-          finishTier();
+          totalTimeUsed += tier.qTimeLimit;
+          tierOutcomes.push(false);
+          flashBox("flash-red");
+          advanceQuestion();
         }
       }, 1000);
     }
 
-    function updateTimerDisplay() {
-      const el = document.getElementById("timer");
-      el.textContent = formatTime(timeLeft);
-      el.classList.toggle("low", timeLeft <= 10);
-    }
-
-    function renderQuestion() {
-      const tier = PUZZLE.tiers[tierIdx];
-      document.getElementById("question-box").textContent = tier.questions[qIdx].q;
-      clearBoard();
-      updateInputDisplay();
-
+    function renderDots() {
+      const tier = PUZZLE.tiers[activeTierIdx];
       const dots = document.getElementById("progress-dots");
       dots.innerHTML = "";
       for (let i = 0; i < tier.questions.length; i++) {
@@ -447,15 +482,30 @@
       }
     }
 
+    function updateTimerDisplay() {
+      const el = document.getElementById("timer");
+      el.textContent = formatTime(timeLeft);
+      el.classList.toggle("low", timeLeft <= 5);
+    }
+
     function updateInputDisplay() {
       const el = document.getElementById("answer-display");
-      if (!currentInput) {
+      el.classList.remove("empty", "retry");
+      if (currentInput) {
+        el.textContent = currentInput;
+      } else if (showRetryMsg) {
+        el.textContent = "Not quite — try again!";
+        el.classList.add("retry");
+      } else {
         el.textContent = "Type your answer";
         el.classList.add("empty");
-      } else {
-        el.textContent = currentInput;
-        el.classList.remove("empty");
       }
+    }
+
+    function flashBox(cls) {
+      const box = document.getElementById("question-box");
+      box.classList.add(cls);
+      setTimeout(() => box.classList.remove(cls), 200);
     }
 
     function handleKey(key) {
@@ -466,6 +516,7 @@
       } else if (key === "ENTER") {
         submitAnswer();
       } else if (currentInput.length < 10) {
+        showRetryMsg = false;
         currentInput += key;
         updateInputDisplay();
       }
@@ -473,100 +524,94 @@
 
     function submitAnswer() {
       if (!currentInput) return;
-      const tier = PUZZLE.tiers[tierIdx];
+      const tier = PUZZLE.tiers[activeTierIdx];
       const correct = currentInput.trim() === tier.questions[qIdx].a;
-      tierOutcomes.push(correct);
 
-      const box = document.getElementById("question-box");
-      box.classList.add(correct ? "flash-green" : "flash-red");
-      setTimeout(() => box.classList.remove("flash-green", "flash-red"), 180);
+      if (correct) {
+        clearInterval(timerId);
+        const speedBonus = Math.round((timeLeft / tier.qTimeLimit) * tier.basePts);
+        tierScore += tier.basePts + speedBonus;
+        totalTimeUsed += (tier.qTimeLimit - timeLeft);
+        tierOutcomes.push(true);
+        flashBox("flash-green");
+        advanceQuestion();
+      } else {
+        // Wrong answer: stay on question, keep whiteboard, let them retry
+        currentInput = "";
+        showRetryMsg = true;
+        flashBox("flash-red");
+        updateInputDisplay();
+      }
+    }
 
-      currentInput = "";
+    function advanceQuestion() {
+      const tier = PUZZLE.tiers[activeTierIdx];
       qIdx++;
       if (qIdx >= tier.questions.length) {
-        clearInterval(timerId);
         clearBoard();
         finishTier();
       } else {
-        renderQuestion();
+        startQuestion();
       }
     }
 
     function finishTier() {
-      const tier = PUZZLE.tiers[tierIdx];
+      const tier = PUZZLE.tiers[activeTierIdx];
       const correctCount = tierOutcomes.filter(Boolean).length;
-      const timeUsed = tier.timeLimit - timeLeft;
 
-      let score = correctCount * tier.basePts;
-      if (correctCount >= 4) score += timeLeft * 5;
-      if (correctCount === 5) score += 150;
-
-      allResults.push({
+      lastResult = {
+        id: tier.id,
         name: tier.name,
         correct: correctCount,
         total: tier.questions.length,
-        timeUsed,
-        score
-      });
+        timeUsed: totalTimeUsed,
+        score: tierScore
+      };
 
-      if (tierIdx < PUZZLE.tiers.length - 1) {
-        document.getElementById("breather-title").textContent = `${tier.name} Complete`;
-        document.getElementById("breather-score").textContent = `+${score.toLocaleString()}`;
-        document.getElementById("breather-details").textContent = `${correctCount}/5 correct • ${formatTime(timeUsed)} used`;
-        document.getElementById("btn-next-tier").textContent = `Start ${PUZZLE.tiers[tierIdx + 1].name}`;
-        showScreen("breather");
-      } else {
-        showResults();
-      }
-    }
+      savedResults[tier.id] = lastResult;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
 
-    function getEmoji(correct) {
-      if (correct === 5) return "🟢";
-      if (correct >= 3) return "🟡";
-      return "🔴";
-    }
+      document.getElementById("result-tier-title").textContent = `${tier.name} Complete`;
+      document.getElementById("final-score").textContent = tierScore.toLocaleString();
+      document.getElementById("result-details").textContent =
+        `${getEmoji(correctCount)} ${correctCount}/${tier.questions.length} correct • ${formatTime(totalTimeUsed)} total`;
 
-    function showResults() {
-      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
-      document.getElementById("final-score").textContent = totalScore.toLocaleString();
-
-      const breakdown = document.getElementById("final-breakdown");
-      breakdown.innerHTML = allResults.map(r => `
-        <div class="summary-row">
-          <span>${getEmoji(r.correct)} ${r.name}</span>
-          <span><strong>${r.correct}/${r.total}</strong> (${formatTime(r.timeUsed)})</span>
-        </div>
-      `).join("");
-
-      localStorage.setItem(`dayscartes_${PUZZLE.date}`, JSON.stringify({ totalScore, allResults }));
       showScreen("results");
     }
 
-    document.getElementById("btn-start").addEventListener("click", () => {
-      allResults = [];
-      startTier(0);
-    });
+    function copyShareText(singleResult, toastId) {
+      let lines = [`DaysCartes #${PUZZLE.number}`];
+      if (singleResult) {
+        lines.push(`${getEmoji(singleResult.correct)} ${singleResult.name}: ${singleResult.correct}/${singleResult.total} (${formatTime(singleResult.timeUsed)})`);
+        lines.push(`Score: ${singleResult.score.toLocaleString()} | ${window.location.href}`);
+      } else {
+        let total = 0;
+        PUZZLE.tiers.forEach(t => {
+          const r = savedResults[t.id];
+          if (r) {
+            total += r.score;
+            lines.push(`${getEmoji(r.correct)} ${r.name}: ${r.correct}/${r.total} (${formatTime(r.timeUsed)})`);
+          }
+        });
+        lines.push(`Total Score: ${total.toLocaleString()} | ${window.location.href}`);
+      }
 
-    document.getElementById("btn-next-tier").addEventListener("click", () => startTier(tierIdx + 1));
-
-    document.getElementById("btn-replay").addEventListener("click", () => {
-      allResults = [];
-      showScreen("start");
-    });
-
-    document.getElementById("btn-share").addEventListener("click", () => {
-      const totalScore = allResults.reduce((sum, r) => sum + r.score, 0);
-      const lines = [
-        `DaysCartes #${PUZZLE.number}`,
-        ...allResults.map(r => `${getEmoji(r.correct)} ${r.name}: ${r.correct}/${r.total} (${formatTime(r.timeUsed)})`),
-        `Score: ${totalScore.toLocaleString()} | ${window.location.href}`
-      ];
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        const toast = document.getElementById("toast");
+        const toast = document.getElementById(toastId);
         toast.textContent = "Copied to clipboard!";
         setTimeout(() => toast.textContent = "", 2500);
       });
+    }
+
+    document.getElementById("btn-back").addEventListener("click", () => {
+      clearInterval(timerId);
+      renderHub();
     });
+
+    document.getElementById("btn-to-hub").addEventListener("click", renderHub);
+    document.getElementById("btn-replay").addEventListener("click", () => startTier(activeTierIdx));
+    document.getElementById("btn-share").addEventListener("click", () => copyShareText(lastResult, "toast"));
+    document.getElementById("btn-hub-share").addEventListener("click", () => copyShareText(null, "hub-toast"));
 
     document.querySelectorAll(".key").forEach(btn => {
       btn.addEventListener("click", () => handleKey(btn.dataset.key));
@@ -578,6 +623,8 @@
       else if (e.key === "Backspace") handleKey("DEL");
       else if (e.key === "Enter") handleKey("ENTER");
     });
+
+    renderHub();
   </script>
 </body>
 </html>
