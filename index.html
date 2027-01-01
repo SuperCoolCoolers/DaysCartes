@@ -15,14 +15,9 @@
       --muted: #6b6860;
       --grid-line: rgba(22, 22, 20, 0.06);
 
-      /* Tier accents */
-      --t-elem: #22c55e;
       --t-elem-bg: #dcfce7;
-      --t-mid: #f59e0b;
       --t-mid-bg: #fef3c7;
-      --t-high: #f97316;
       --t-high-bg: #ffedd5;
-      --t-col: #6366f1;
       --t-col-bg: #e0e7ff;
 
       --green: #22c55e;
@@ -49,13 +44,40 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .app {
-      width: 100%;
-      max-width: 430px;
-      position: relative;
-    }
-
+    .app { width: 100%; max-width: 430px; position: relative; }
     .hidden { display: none !important; }
+
+    /* Top Meta Bar */
+    .hub-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .streak-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
 
     /* Mascot */
     .mascot-row {
@@ -66,8 +88,8 @@
       margin-bottom: 14px;
     }
     .mascot-wrap {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
@@ -89,12 +111,12 @@
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
       border-radius: 14px;
-      padding: 10px 13px;
-      font-size: 0.86rem;
+      padding: 9px 13px;
+      font-size: 0.84rem;
       font-weight: 600;
       line-height: 1.3;
       text-align: left;
-      max-width: 240px;
+      max-width: 245px;
     }
     .speech-bubble::before {
       content: "";
@@ -108,7 +130,6 @@
       border-left: 2px solid var(--ink);
       border-bottom: 2px solid var(--ink);
     }
-
     .mini-mascot-wrap {
       width: 34px;
       height: 34px;
@@ -127,44 +148,25 @@
     .mini-mascot-wrap.sweat { background: #ffedd5; }
 
     /* Brand Header */
-    .brand-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .brand-badge {
-      display: inline-block;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--surface);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
+    .brand-header { text-align: center; margin-bottom: 14px; }
     h1.logo {
-      font-size: 2.3rem;
+      font-size: 2.25rem;
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .subtitle {
+    .countdown-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
+      text-align: center;
+      margin-top: 12px;
     }
 
     /* Tier Hub Cards */
-    .tier-list {
-      display: grid;
-      gap: 11px;
-      margin-bottom: 16px;
-    }
+    .tier-list { display: grid; gap: 10px; margin-bottom: 14px; }
     .tier-card {
       width: 100%;
       text-align: left;
@@ -180,19 +182,9 @@
       cursor: pointer;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .tier-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 5px 0 var(--ink);
-    }
-    .tier-card:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--ink);
-    }
-    .tier-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .tier-card:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
+    .tier-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+    .tier-left { display: flex; align-items: center; gap: 12px; }
     .tier-tag {
       width: 38px;
       height: 38px;
@@ -203,7 +195,7 @@
       justify-content: center;
       font-family: "JetBrains Mono", monospace;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       flex-shrink: 0;
     }
     .tag-elementary { background: var(--t-elem-bg); }
@@ -211,40 +203,28 @@
     .tag-high { background: var(--t-high-bg); }
     .tag-college { background: var(--t-col-bg); }
 
-    .tier-name {
-      font-size: 1.06rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: block;
-    }
-    .tier-meta {
-      font-family: "JetBrains Mono", monospace;
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
+    .tier-name { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.02em; display: block; }
+    .tier-meta { font-family: "JetBrains Mono", monospace; color: var(--muted); font-size: 0.72rem; font-weight: 600; }
     .tier-status {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       border: 2px solid var(--ink);
       background: var(--paper);
       white-space: nowrap;
     }
-    .tier-status.done {
-      background: var(--t-elem-bg);
-    }
+    .tier-status.done { background: var(--t-elem-bg); }
 
     /* Tactile Buttons */
     .btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border: 2px solid var(--ink);
       border-radius: 12px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       background: var(--ink);
@@ -252,36 +232,15 @@
       box-shadow: 0 4px 0 rgba(22, 22, 20, 0.25);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(22, 22, 20, 0.25);
-    }
-    .btn-accent {
-      background: var(--yellow);
-      color: var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
-    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(22, 22, 20, 0.25); }
+    .btn-accent { background: var(--yellow); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
     .btn-accent:active { box-shadow: 0 1px 0 var(--ink); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
-      margin-top: 10px;
-    }
+    .btn-secondary { background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--ink); margin-top: 9px; }
     .btn-secondary:active { box-shadow: 0 1px 0 var(--ink); }
 
     /* Game Screen */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .top-center {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .top-center { display: flex; align-items: center; gap: 8px; }
     .back-btn {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -295,17 +254,22 @@
       padding: 5px 10px;
     }
     .back-btn:active { transform: translateY(2px); box-shadow: none; }
-
-    .tier-pill {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
+    .tier-pill { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .practice-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--t-col-bg);
+      border: 1.5px solid var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
     }
 
     .timer {
       font-family: "JetBrains Mono", monospace;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: var(--surface);
       border: 2px solid var(--ink);
       box-shadow: 0 2px 0 var(--ink);
@@ -313,25 +277,10 @@
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
-    .timer.low {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #b91c1c;
-    }
+    .timer.low { background: #fee2e2; color: #b91c1c; border-color: #b91c1c; }
 
-    /* Progress Segments */
-    .progress-dots {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 11px;
-    }
-    .dot {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 2px solid var(--ink);
-    }
+    .progress-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .dot { height: 8px; border-radius: 999px; background: var(--surface); border: 2px solid var(--ink); }
     .dot.correct { background: var(--green); }
     .dot.wrong { background: var(--red); }
     .dot.active { background: var(--yellow); }
@@ -346,28 +295,18 @@
       margin-bottom: 10px;
       position: relative;
     }
-    .timer-track {
-      width: 100%;
-      height: 6px;
-      background: var(--paper);
-      border-bottom: 2px solid var(--ink);
-    }
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--ink);
-      transition: width 0.35s linear, background-color 0.2s;
-    }
+    .timer-track { width: 100%; height: 6px; background: var(--paper); border-bottom: 2px solid var(--ink); }
+    .timer-fill { height: 100%; width: 100%; background: var(--ink); transition: width 0.35s linear, background-color 0.2s; }
     .timer-fill.low { background: var(--red); }
 
     .question-box {
-      padding: 18px 16px;
+      padding: 18px 14px;
       text-align: center;
-      min-height: 78px;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.24rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.3;
@@ -382,7 +321,7 @@
       top: 14px;
       font-family: "JetBrains Mono", monospace;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: var(--green);
       color: var(--ink);
       border: 2px solid var(--ink);
@@ -390,18 +329,15 @@
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(6px);
     }
-    .pts-pop.show {
-      animation: popUp 0.65s ease-out forwards;
-    }
+    .pts-pop.show { animation: popUp 0.65s ease-out forwards; }
     @keyframes popUp {
       0% { opacity: 0; transform: translateY(8px) scale(0.9); }
       25% { opacity: 1; transform: translateY(0) scale(1.05); }
       100% { opacity: 0; transform: translateY(-14px) scale(1); }
     }
 
-    /* Scratchpad / Whiteboard */
+    /* Scratchpad */
     .board-container {
       border: 2px solid var(--ink);
       box-shadow: 0 3px 0 var(--ink);
@@ -420,7 +356,6 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -436,12 +371,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .board-btn:active { background: var(--paper); }
-
     #whiteboard {
       display: block;
       width: 100%;
-      height: 122px;
+      height: 120px;
       background-color: #ffffff;
       background-image:
         linear-gradient(to right, rgba(99, 102, 241, 0.09) 1px, transparent 1px),
@@ -463,30 +396,13 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
       margin-bottom: 10px;
       color: var(--ink);
       box-shadow: inset 0 2px 0 rgba(22, 22, 20, 0.08);
     }
-    .answer-display.empty {
-      font-family: "Space Grotesk", sans-serif;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0;
-    }
-    .answer-display.retry {
-      font-family: "Space Grotesk", sans-serif;
-      background: #fee2e2;
-      border-color: #b91c1c;
-      color: #b91c1c;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-    .shake {
-      animation: shake 0.28s ease-in-out;
-    }
+    .answer-display.empty { font-family: "Space Grotesk", sans-serif; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .answer-display.retry { font-family: "Space Grotesk", sans-serif; background: #fee2e2; border-color: #b91c1c; color: #b91c1c; font-size: 0.92rem; font-weight: 700; }
+    .shake { animation: shake 0.28s ease-in-out; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -494,12 +410,8 @@
       75% { transform: translateX(-4px); }
     }
 
-    /* Tactile Numpad */
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    /* Numpad */
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .key {
       background: var(--surface);
       color: var(--ink);
@@ -508,17 +420,14 @@
       border-radius: 11px;
       padding: 12px 0;
       font-family: "JetBrains Mono", monospace;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-    .key:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 var(--ink);
-    }
+    .key:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
     .key.fn { background: var(--paper); }
     .key.del { background: #fee2e2; color: #991b1b; }
     .key.submit {
@@ -526,59 +435,121 @@
       color: var(--ink);
       grid-column: span 2;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
     }
 
-    /* Results Ticket */
+    /* Results Ticket & Review */
     .result-card {
       background: var(--surface);
       border: 2px solid var(--ink);
       box-shadow: 0 5px 0 var(--ink);
       border-radius: 18px;
-      padding: 22px 18px;
+      padding: 18px 16px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
-    .result-label {
+    .rank-badge {
+      display: inline-block;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+      background: var(--t-elem-bg);
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
     .big-score {
       font-family: "JetBrains Mono", monospace;
-      font-size: 3rem;
+      font-size: 2.7rem;
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.1;
-      margin: 6px 0 12px;
+      margin: 4px 0 8px;
     }
-    .result-pills {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .tile-row { font-size: 1.35rem; letter-spacing: 3px; margin-bottom: 10px; }
+    .result-pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .stat-pill {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--paper);
       border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 3px 10px;
     }
+
+    /* Answer Review Drawer */
+    .review-box {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .review-toggle {
+      width: 100%;
+      background: var(--paper);
+      border: none;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .review-list { border-top: 2px solid var(--ink); max-height: 240px; overflow-y: auto; }
+    .review-item {
+      padding: 10px 12px;
+      border-bottom: 1.5px solid rgba(22, 22, 20, 0.12);
+      text-align: left;
+    }
+    .review-item:last-child { border-bottom: none; }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .review-ans {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: var(--t-elem-bg);
+      white-space: nowrap;
+    }
+    .review-ans.missed { background: #fee2e2; }
+    .skill-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+      border: 1px solid rgba(22, 22, 20, 0.2);
+      border-radius: 5px;
+      padding: 2px 6px;
+    }
+
     .toast {
       text-align: center;
       color: var(--ink);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-top: 10px;
-      min-height: 20px;
+      margin-top: 8px;
+      min-height: 18px;
     }
   </style>
 </head>
@@ -586,8 +557,12 @@
   <div class="app">
     <!-- START / HUB SCREEN -->
     <div id="screen-start">
-      <div class="brand-header">
+      <div class="hub-meta-bar">
         <div class="brand-badge" id="puzzle-badge">NO. 01 • DAILY MATH</div>
+        <div class="streak-pill" id="streak-pill">🔥 0</div>
+      </div>
+
+      <div class="brand-header">
         <h1 class="logo">DaysCartes</h1>
       </div>
 
@@ -599,6 +574,7 @@
       <div class="tier-list" id="tier-hub"></div>
       <button class="btn btn-accent hidden" id="btn-hub-share">Copy Today's Results</button>
       <div class="toast" id="hub-toast"></div>
+      <div class="countdown-line" id="hub-countdown">Next puzzle in --:--:--</div>
     </div>
 
     <!-- GAME SCREEN -->
@@ -608,6 +584,7 @@
         <div class="top-center">
           <div class="mini-mascot-wrap" id="game-mascot"></div>
           <span class="tier-pill" id="tier-title">Elementary</span>
+          <span class="practice-tag hidden" id="practice-tag">Practice</span>
         </div>
         <span class="timer" id="timer">15s</span>
       </div>
@@ -654,25 +631,37 @@
 
     <!-- RESULTS SCREEN -->
     <div id="screen-results" class="hidden">
-      <div class="brand-header" style="margin-bottom: 12px;">
+      <div class="brand-header" style="margin-bottom: 10px;">
         <div class="brand-badge" id="result-badge">DAYSCARTES #01</div>
-        <h1 class="logo" id="result-tier-title" style="font-size: 1.9rem;">Elementary</h1>
+        <h1 class="logo" id="result-tier-title" style="font-size: 1.85rem; margin-top: 6px;">Elementary</h1>
       </div>
 
-      <div class="mascot-row" style="margin-bottom: 14px;">
+      <div class="mascot-row" style="margin-bottom: 12px;">
         <div class="mascot-wrap" id="result-mascot"></div>
         <div class="speech-bubble" id="result-quip">"Pure Cartesian perfection!"</div>
       </div>
 
       <div class="result-card">
-        <div class="result-label">Final Score</div>
+        <div class="rank-badge" id="result-rank">Cartesian Legend</div>
         <div class="big-score" id="final-score">0</div>
+        <div class="tile-row" id="result-tiles">⚡⚡🟩🟨🟥</div>
         <div class="result-pills" id="result-pills"></div>
       </div>
+
+      <!-- STANDARDS-ALIGNED ANSWER REVIEW -->
+      <div class="review-box">
+        <button class="review-toggle" id="btn-toggle-review" type="button">
+          <span>Review Answers & Standards</span>
+          <span id="review-arrow">▼</span>
+        </button>
+        <div class="review-list hidden" id="review-list"></div>
+      </div>
+
       <button class="btn btn-accent" id="btn-share">Copy Results</button>
       <button class="btn btn-secondary" id="btn-to-hub">Back to All Tiers</button>
-      <button class="btn btn-secondary" id="btn-replay">Replay Tier</button>
+      <button class="btn btn-secondary" id="btn-replay">Practice Replay (Unranked)</button>
       <div class="toast" id="toast"></div>
+      <div class="countdown-line" id="result-countdown">Next puzzle in --:--:--</div>
     </div>
   </div>
 
@@ -716,29 +705,19 @@
 
       return `
         <svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="René Descartes mascot">
-          <!-- Wavy 17th-century bob hair (back) -->
           <path d="M22 44 C18 66, 14 78, 24 84 C30 88, 36 82, 36 74 L64 74 C64 82, 70 88, 76 84 C86 78, 82 66, 78 44 C76 22, 66 14, 50 14 C34 14, 24 22, 22 44 Z"
                 fill="#292524" stroke="#161614" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Black doublet / shoulders -->
           <path d="M24 98 C26 82, 36 76, 50 76 C64 76, 74 82, 76 98 Z"
                 fill="#161614" stroke="#161614" stroke-width="3"/>
-          <!-- Iconic white Dutch collar -->
           <path d="M34 78 L50 88 L43 96 L29 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
           <path d="M66 78 L50 88 L57 96 L71 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- Face -->
           <rect x="30" y="27" width="40" height="47" rx="19" fill="#fde4c8" stroke="#161614" stroke-width="3"/>
-          <!-- Parted bangs -->
           <path d="M28 40 C30 24, 42 20, 50 25 C58 20, 70 24, 72 40 C66 33, 56 32, 50 36 C44 32, 34 33, 28 40 Z"
                 fill="#292524" stroke="#161614" stroke-width="2.6" stroke-linejoin="round"/>
-          <!-- Silly nose -->
           <path d="M50 47 L48 54 L52 54" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Eyes -->
           ${eyes}
-          <!-- Classic thin French mustache -->
           <path d="M38 59 Q44 55 50 58 Q56 55 62 59" fill="none" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Mouth -->
           ${mouth}
-          <!-- Little soul patch / goatee -->
           <polygon points="47.5,69 52.5,69 50,73" fill="#161614"/>
           ${extra}
         </svg>
@@ -747,82 +726,285 @@
 
     const HUB_QUIPS = [
       '"I think, therefore I math."',
-      '"Pick a tier. No calculators, mon ami!"',
+      '"Standards-aligned. No calculators, mon ami!"',
       '"I invented the grid—use the scratchpad!"',
-      '"Speed + accuracy = Cartesian glory."'
+      '"First run is official. Make it count!"'
     ];
 
-    const PUZZLE = {
-      number: 1,
-      date: new Date().toISOString().slice(0, 10),
-      tiers: [
-        {
-          id: "elementary",
-          tag: "01",
-          name: "Elementary",
-          qTimeLimit: 15,
-          basePts: 100,
-          questions: [
-            { q: "27 + 45 = ?", a: "72" },
-            { q: "7 × 8 = ?", a: "56" },
-            { q: "100 − 37 = ?", a: "63" },
-            { q: "144 ÷ 12 = ?", a: "12" },
-            { q: "3/4 + 1/4 = ?", a: "1" }
-          ]
-        },
-        {
-          id: "middle",
-          tag: "02",
-          name: "Middle School",
-          qTimeLimit: 25,
-          basePts: 200,
-          questions: [
-            { q: "Solve for x: 3x − 7 = 14", a: "7" },
-            { q: "What is 15% of 80?", a: "12" },
-            { q: "Area of a triangle: base 10, height 6", a: "30" },
-            { q: "Evaluate: 2³ + 4 × 3", a: "20" },
-            { q: "−12 + 19 = ?", a: "7" }
-          ]
-        },
-        {
-          id: "high",
-          tag: "03",
-          name: "High School",
-          qTimeLimit: 40,
-          basePts: 300,
-          questions: [
-            { q: "Larger root of x² − 9x + 20 = 0", a: "5" },
-            { q: "If f(x) = 2x² − 3, find f(4)", a: "29" },
-            { q: "log₂(32) = ?", a: "5" },
-            { q: "Hypotenuse of right triangle with legs 5 & 12", a: "13" },
-            { q: "Slope through (2, 3) and (6, 11)", a: "2" }
-          ]
-        },
-        {
-          id: "college",
-          tag: "04",
-          name: "College",
-          qTimeLimit: 60,
-          basePts: 400,
-          questions: [
-            { q: "Derivative of f(x) = x³ − 4x at x = 2", a: "8" },
-            { q: "Evaluate ∫₀² 3x² dx", a: "8" },
-            { q: "Determinant of [[3, 2], [1, 4]]", a: "10" },
-            { q: "lim (x→3) of (x² − 9) / (x − 3)", a: "6" },
-            { q: "Ways to choose 2 items from 6 (6C2)", a: "15" }
-          ]
-        }
-      ]
-    };
+    const TIER_META = [
+      { id: "elementary", tag: "01", name: "Elementary", std: "Common Core K–5", qTimeLimit: 15, basePts: 100 },
+      { id: "middle",     tag: "02", name: "Middle School", std: "Common Core 6–8", qTimeLimit: 25, basePts: 200 },
+      { id: "high",       tag: "03", name: "High School", std: "SAT / ACT Drills", qTimeLimit: 40, basePts: 300 },
+      { id: "college",    tag: "04", name: "College", std: "AP Calc & LinAlg", qTimeLimit: 60, basePts: 400 }
+    ];
 
-    const STORAGE_KEY = `dayscartes_v3_${PUZZLE.date}`;
+    // --- 7-DAY STANDARDS-ALIGNED PUZZLE BANK (140 VERIFIED QUESTIONS) ---
+    const PUZZLE_BANK = [
+      // DAY 1
+      {
+        elementary: [
+          { q: "27 + 45 = ?", a: "72", tag: "2.NBT.B.5 • Place Value Addition" },
+          { q: "7 × 8 = ?", a: "56", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "100 − 37 = ?", a: "63", tag: "2.NBT.B.5 • Subtraction Within 100" },
+          { q: "144 ÷ 12 = ?", a: "12", tag: "3.OA.C.7 • Division Facts" },
+          { q: "3/4 + 1/4 = ?", a: "1", tag: "4.NF.B.3 • Adding Fractions" }
+        ],
+        middle: [
+          { q: "Solve for x: 3x − 7 = 14", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 15% of 80?", a: "12", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Area of triangle: base 10, height 6", a: "30", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: 2³ + 4 × 3", a: "20", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "−12 + 19 = ?", a: "7", tag: "7.NS.A.1 • Integer Addition" }
+        ],
+        high: [
+          { q: "Larger root of x² − 9x + 20 = 0", a: "5", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = 2x² − 3, find f(4)", a: "29", tag: "SAT • Function Evaluation" },
+          { q: "log₂(32) = ?", a: "5", tag: "SAT • Logarithms" },
+          { q: "Hypotenuse of legs 5 & 12", a: "13", tag: "SAT • Right Triangles" },
+          { q: "Slope through (2, 3) and (6, 11)", a: "2", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (x³ − 4x) at x = 2", a: "8", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀² 3x² dx", a: "8", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[3, 2], [1, 4]]", a: "10", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→3) of (x² − 9) / (x − 3)", a: "6", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 6 (6C2)", a: "15", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 2
+      {
+        elementary: [
+          { q: "68 + 54 = ?", a: "122", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "9 × 6 = ?", a: "54", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "91 − 28 = ?", a: "63", tag: "2.NBT.B.5 • Regrouping Subtraction" },
+          { q: "96 ÷ 8 = ?", a: "12", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of a square with side 9", a: "36", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 5x + 4 = 39", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 25% of 64?", a: "16", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Mean of 4, 8, 12, 16", a: "10", tag: "6.SP.B.5 • Measures of Center" },
+          { q: "Evaluate: −6 × (−7)", a: "42", tag: "7.NS.A.2 • Multiplying Integers" },
+          { q: "Cube root of 27", a: "3", tag: "8.EE.A.2 • Cube Roots" }
+        ],
+        high: [
+          { q: "Smaller root of x² − 7x + 10 = 0", a: "2", tag: "SAT • Quadratic Factoring" },
+          { q: "If 2x + y = 10 and x = 3, find y", a: "4", tag: "SAT • Systems of Equations" },
+          { q: "If 3ˣ = 81, find x", a: "4", tag: "SAT • Exponential Equations" },
+          { q: "Sum of angles in a triangle (deg)", a: "180", tag: "SAT • Triangle Geometry" },
+          { q: "Distance from (0, 0) to (6, 8)", a: "10", tag: "SAT • Distance Formula" }
+        ],
+        college: [
+          { q: "d/dx (5x² + 2x) at x = 3", a: "32", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₁³ 2x dx", a: "8", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[5, 1], [2, 3]]", a: "13", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→2) of (x² − 4) / (x − 2)", a: "4", tag: "AP Calc • Analytical Limits" },
+          { q: "Evaluate: 5! ÷ 3!", a: "20", tag: "Stats • Permutations" }
+        ]
+      },
+      // DAY 3
+      {
+        elementary: [
+          { q: "49 + 36 = ?", a: "85", tag: "2.NBT.B.5 • Place Value Addition" },
+          { q: "12 × 7 = ?", a: "84", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "120 − 45 = ?", a: "75", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "132 ÷ 11 = ?", a: "12", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Area of rectangle: 8 by 7", a: "56", tag: "3.MD.C.7 • Area of Rectangles" }
+        ],
+        middle: [
+          { q: "Solve for x: 4(x − 2) = 20", a: "7", tag: "7.EE.B.4 • Distributive Property" },
+          { q: "What is 40% of 150?", a: "60", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: 3² + 2⁴", a: "25", tag: "6.EE.A.1 • Exponents" },
+          { q: "Evaluate: −15 − (−9)", a: "-6", tag: "7.NS.A.1 • Subtracting Integers" },
+          { q: "Ratio 3:5 = x:25, find x", a: "15", tag: "7.RP.A.2 • Proportional Reasoning" }
+        ],
+        high: [
+          { q: "Vertex x-coord of y = x² − 8x + 5", a: "4", tag: "SAT • Parabola Vertex" },
+          { q: "If f(x) = 3x − 5, find f(7)", a: "16", tag: "SAT • Function Evaluation" },
+          { q: "log₁₀(1000) = ?", a: "3", tag: "SAT • Logarithms" },
+          { q: "Evaluate: sin(90°)", a: "1", tag: "SAT • Unit Circle Trig" },
+          { q: "y-intercept of 2y = 6x + 14", a: "7", tag: "SAT • Slope-Intercept Form" }
+        ],
+        college: [
+          { q: "d/dx (x⁴) at x = 2", a: "32", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀⁴ (2x + 1) dx", a: "20", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (2, 3) and (4, 1)", a: "11", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→5) of (x² − 25) / (x − 5)", a: "10", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 7 (7C2)", a: "21", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 4
+      {
+        elementary: [
+          { q: "83 + 29 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "8 × 9 = ?", a: "72", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "150 − 64 = ?", a: "86", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "108 ÷ 9 = ?", a: "12", tag: "3.OA.C.7 • Division Facts" },
+          { q: "What is 2/5 of 35?", a: "14", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 2x + 11 = 29", a: "9", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 20% of 95?", a: "19", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Volume of a cube with side 4", a: "64", tag: "6.G.A.2 • Volume of Prisms" },
+          { q: "Evaluate: |−14| − 6", a: "8", tag: "6.NS.C.7 • Absolute Value" },
+          { q: "Median of 3, 9, 14, 21, 30", a: "14", tag: "6.SP.B.5 • Measures of Center" }
+        ],
+        high: [
+          { q: "Positive root of x² − 49 = 0", a: "7", tag: "SAT • Difference of Squares" },
+          { q: "If 2^(x+1) = 32, find x", a: "4", tag: "SAT • Exponential Equations" },
+          { q: "Evaluate: cos(0°)", a: "1", tag: "SAT • Unit Circle Trig" },
+          { q: "Midpoint x-coord of (2,4) & (10,8)", a: "6", tag: "SAT • Midpoint Formula" },
+          { q: "If 3a = 2b and b = 9, find a", a: "6", tag: "SAT • Ratios & Proportions" }
+        ],
+        college: [
+          { q: "Second derivative of x³ at x = 4", a: "24", tag: "AP Calc • Higher Derivatives" },
+          { q: "Evaluate ∫₀³ 4 dx", a: "12", tag: "AP Calc • Constant Integrals" },
+          { q: "Determinant of [[4, 2], [3, 5]]", a: "14", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→1) of (x³ − 1) / (x − 1)", a: "3", tag: "AP Calc • Analytical Limits" },
+          { q: "2 × Expected value of a 6-sided die", a: "7", tag: "Stats • Expected Value" }
+        ]
+      },
+      // DAY 5
+      {
+        elementary: [
+          { q: "56 + 67 = ?", a: "123", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "11 × 12 = ?", a: "132", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "200 − 73 = ?", a: "127", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "84 ÷ 7 = ?", a: "12", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Minutes in 2.5 hours", a: "150", tag: "4.MD.A.1 • Time Conversion" }
+        ],
+        middle: [
+          { q: "Solve for x: 6x − 5 = 31", a: "6", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 75% of 40?", a: "30", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Hypotenuse of legs 3 & 4", a: "5", tag: "8.G.B.7 • Pythagorean Theorem" },
+          { q: "Evaluate: 5² − 3³", a: "-2", tag: "8.EE.A.1 • Exponents & Negatives" },
+          { q: "Supplementary angle to 115°", a: "65", tag: "7.G.B.5 • Angle Relationships" }
+        ],
+        high: [
+          { q: "Sum of roots of x² − 11x + 24 = 0", a: "11", tag: "SAT • Vieta's Formulas" },
+          { q: "If f(x) = x² + 2x, find f(5)", a: "35", tag: "SAT • Function Evaluation" },
+          { q: "log₃(27) = ?", a: "3", tag: "SAT • Logarithms" },
+          { q: "Area of circle r=3 (divide by π)", a: "9", tag: "SAT • Circle Geometry" },
+          { q: "Slope of line 4x + 2y = 10", a: "-2", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (2x³ + x) at x = 2", a: "25", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₁² 6x² dx", a: "14", tag: "AP Calc • Definite Integrals" },
+          { q: "Trace of matrix [[7, 2], [4, 9]]", a: "16", tag: "LinAlg • Matrix Trace" },
+          { q: "lim (x→4) of (x² − 16) / (x − 4)", a: "8", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 3 from 5 (5C3)", a: "10", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 6
+      {
+        elementary: [
+          { q: "74 + 38 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "6 × 13 = ?", a: "78", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "110 − 47 = ?", a: "63", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "126 ÷ 6 = ?", a: "21", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 3/5 of 45?", a: "27", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: x/4 + 3 = 8", a: "20", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 30% of 120?", a: "36", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Trapezoid area: b₁=6, b₂=10, h=4", a: "32", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: −8 × 5 + 12", a: "-28", tag: "7.NS.A.2 • Integer Operations" },
+          { q: "Square root of 169", a: "13", tag: "8.EE.A.2 • Square Roots" }
+        ],
+        high: [
+          { q: "Product of roots of x² − 5x + 6 = 0", a: "6", tag: "SAT • Vieta's Formulas" },
+          { q: "If 4ˣ = 64, find x", a: "3", tag: "SAT • Exponential Equations" },
+          { q: "Evaluate: tan(45°)", a: "1", tag: "SAT • Unit Circle Trig" },
+          { q: "Circumference of circle r=5 (÷ π)", a: "10", tag: "SAT • Circle Geometry" },
+          { q: "If 3x − 2y = 12 and y = 3, find x", a: "6", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (x² − 6x + 9) at x = 5", a: "4", tag: "AP Calc • Derivatives" },
+          { q: "Evaluate ∫₀² 4x³ dx", a: "16", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (5, 2) and (3, −1)", a: "13", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→0) of sin(5x) / x", a: "5", tag: "AP Calc • Trig Limits" },
+          { q: "Evaluate: 4! + 3!", a: "30", tag: "Stats • Factorials" }
+        ]
+      },
+      // DAY 7
+      {
+        elementary: [
+          { q: "95 + 48 = ?", a: "143", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "15 × 6 = ?", a: "90", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "180 − 95 = ?", a: "85", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "168 ÷ 12 = ?", a: "14", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of rectangle: 12 by 5", a: "34", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 7x − 9 = 40", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 12% of 200?", a: "24", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: (3 + 5)² ÷ 4", a: "16", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "Complementary angle to 32°", a: "58", tag: "7.G.B.5 • Angle Relationships" },
+          { q: "Range of 4, 19, 7, 25, 11", a: "21", tag: "6.SP.B.5 • Measures of Spread" }
+        ],
+        high: [
+          { q: "Larger root of x² − 3x − 18 = 0", a: "6", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = 4x − 7, find f(−2)", a: "-15", tag: "SAT • Function Evaluation" },
+          { q: "log₅(125) = ?", a: "3", tag: "SAT • Logarithms" },
+          { q: "Hypotenuse of legs 8 & 15", a: "17", tag: "SAT • Right Triangles" },
+          { q: "If 2x + 3y = 18 and x = 6, find y", a: "2", tag: "SAT • Systems of Equations" }
+        ],
+        college: [
+          { q: "d/dx (3x² + 5x) at x = 4", a: "29", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀³ 2x dx", a: "9", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[6, 2], [4, 3]]", a: "10", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→6) of (x² − 36) / (x − 6)", a: "12", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 8 (8C2)", a: "28", tag: "Stats • Combinatorics" }
+        ]
+      }
+    ];
+
+    // --- DAILY DATE & ROTATION ---
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    const EPOCH = new Date(2027, 0, 1); // Jan 1, 2027 = Puzzle #1
+    const TODAY = new Date();
+    const TODAY_MIDNIGHT = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    const DAYS_SINCE_EPOCH = Math.floor((TODAY_MIDNIGHT - EPOCH) / 86400000);
+    const PUZZLE_NUMBER = Math.max(1, DAYS_SINCE_EPOCH + 1);
+    const BANK_INDEX = ((DAYS_SINCE_EPOCH % PUZZLE_BANK.length) + PUZZLE_BANK.length) % PUZZLE_BANK.length;
+    const TODAY_KEY = getLocalDateStr(TODAY);
+
+    const DAILY_TIERS = TIER_META.map(meta => ({
+      ...meta,
+      questions: PUZZLE_BANK[BANK_INDEX][meta.id]
+    }));
+
+    // --- STORAGE & STREAKS ---
+    const STORAGE_KEY = `dayscartes_daily_${TODAY_KEY}`;
+    const STATS_KEY = "dayscartes_stats_v1";
     let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{"streak":0,"maxStreak":0,"lastDate":""}');
+
+    function recordDailyPlay() {
+      if (stats.lastDate === TODAY_KEY) return;
+      const yesterday = new Date(TODAY_MIDNIGHT);
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yKey = getLocalDateStr(yesterday);
+      stats.streak = (stats.lastDate === yKey) ? stats.streak + 1 : 1;
+      stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+      stats.lastDate = TODAY_KEY;
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    }
+
+    // --- STATE ---
     let activeTierIdx = 0;
+    let isPractice = false;
     let qIdx = 0;
     let currentInput = "";
     let timeLeft = 0;
     let timerId = null;
-    let tierOutcomes = [];
+    let tierOutcomes = []; // { correct, timeUsed, tile }
     let tierScore = 0;
     let totalTimeUsed = 0;
     let lastResult = null;
@@ -846,6 +1028,21 @@
         }, tempMs);
       }
     }
+
+    // --- MIDNIGHT COUNTDOWN ---
+    function updateCountdowns() {
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const diff = Math.max(0, Math.floor((next - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+      const s = String(diff % 60).padStart(2, "0");
+      const text = `Next DaysCartes in ${h}:${m}:${s}`;
+      document.getElementById("hub-countdown").textContent = text;
+      document.getElementById("result-countdown").textContent = text;
+    }
+    setInterval(updateCountdowns, 1000);
+    updateCountdowns();
 
     // --- SCRATCHPAD LOGIC ---
     const canvas = document.getElementById("whiteboard");
@@ -885,7 +1082,6 @@
       ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
       ctx.stroke();
     });
-
     canvas.addEventListener("pointermove", (e) => {
       if (!isDrawing) return;
       e.preventDefault();
@@ -893,13 +1089,7 @@
       ctx.lineTo(pos.x, pos.y);
       ctx.stroke();
     });
-
-    function stopDrawing() {
-      if (!isDrawing) return;
-      isDrawing = false;
-      ctx.closePath();
-    }
-
+    function stopDrawing() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); }
     canvas.addEventListener("pointerup", stopDrawing);
     canvas.addEventListener("pointercancel", stopDrawing);
     document.getElementById("btn-clear-board").addEventListener("click", clearBoard);
@@ -928,20 +1118,26 @@
       return m > 0 ? `${m}:${s.toString().padStart(2, "0")}` : `${s}s`;
     }
 
-    function getEmoji(correct) {
-      if (correct === 5) return "🟢";
-      if (correct >= 3) return "🟡";
-      return "🔴";
+    function getRank(correct, score, maxPossible) {
+      const ratio = score / maxPossible;
+      if (correct === 5 && ratio >= 0.85) return "Cartesian Legend";
+      if (correct === 5) return "Graph Master";
+      if (correct >= 4) return "Coordinate Pro";
+      if (correct >= 2) return "Scratchpad Warrior";
+      return "Needs a Calculator";
     }
 
     function renderHub() {
+      const numStr = String(PUZZLE_NUMBER).padStart(2, "0");
+      document.getElementById("puzzle-badge").textContent = `NO. ${numStr} • DAILY MATH`;
+      document.getElementById("streak-pill").textContent = `🔥 ${stats.streak}`;
       document.getElementById("hub-mascot").innerHTML = getDescartesSVG("idle");
       document.getElementById("hub-quip").textContent = HUB_QUIPS[Math.floor(Math.random() * HUB_QUIPS.length)];
 
       const hub = document.getElementById("tier-hub");
       hub.innerHTML = "";
 
-      PUZZLE.tiers.forEach((tier, idx) => {
+      DAILY_TIERS.forEach((tier, idx) => {
         const res = savedResults[tier.id];
         const btn = document.createElement("button");
         btn.className = "tier-card";
@@ -950,14 +1146,22 @@
             <div class="tier-tag tag-${tier.id}">${tier.tag}</div>
             <div>
               <span class="tier-name">${tier.name}</span>
-              <span class="tier-meta">${tier.qTimeLimit}s / question • 5 Qs</span>
+              <span class="tier-meta">${tier.std} • ${tier.qTimeLimit}s/q</span>
             </div>
           </div>
           <div class="tier-status${res ? " done" : ""}">
-            ${res ? `${res.correct}/${res.total} • ${res.score.toLocaleString()}` : "PLAY →"}
+            ${res ? `${res.correct}/5 • ${res.score.toLocaleString()}` : "PLAY →"}
           </div>
         `;
-        btn.addEventListener("click", () => startTier(idx));
+        btn.addEventListener("click", () => {
+          if (res) {
+            activeTierIdx = idx;
+            lastResult = res;
+            renderResultsScreen(res, false);
+          } else {
+            startTier(idx, false);
+          }
+        });
         hub.appendChild(btn);
       });
 
@@ -966,8 +1170,9 @@
       showScreen("start");
     }
 
-    function startTier(idx) {
+    function startTier(idx, practiceMode = false) {
       activeTierIdx = idx;
+      isPractice = practiceMode;
       qIdx = 0;
       currentInput = "";
       tierOutcomes = [];
@@ -975,8 +1180,9 @@
       totalTimeUsed = 0;
       showRetryMsg = false;
 
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       document.getElementById("tier-title").textContent = tier.name;
+      document.getElementById("practice-tag").classList.toggle("hidden", !isPractice);
       setGameMascot("idle");
       showScreen("game");
       resizeBoard();
@@ -984,7 +1190,7 @@
     }
 
     function startQuestion() {
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       timeLeft = tier.qTimeLimit;
       currentInput = "";
       showRetryMsg = false;
@@ -1003,7 +1209,7 @@
         if (timeLeft <= 0) {
           clearInterval(timerId);
           totalTimeUsed += tier.qTimeLimit;
-          tierOutcomes.push(false);
+          tierOutcomes.push({ correct: false, timeUsed: tier.qTimeLimit, tile: "🟥" });
           flashBox("flash-red");
           setGameMascot("oops", 500);
           advanceQuestion();
@@ -1012,29 +1218,27 @@
     }
 
     function renderDots() {
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       const dots = document.getElementById("progress-dots");
       dots.innerHTML = "";
       for (let i = 0; i < tier.questions.length; i++) {
         const d = document.createElement("div");
         d.className = "dot";
-        if (i < tierOutcomes.length) d.classList.add(tierOutcomes[i] ? "correct" : "wrong");
+        if (i < tierOutcomes.length) d.classList.add(tierOutcomes[i].correct ? "correct" : "wrong");
         else if (i === qIdx) d.classList.add("active");
         dots.appendChild(d);
       }
     }
 
     function updateTimerDisplay() {
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       const el = document.getElementById("timer");
       const fill = document.getElementById("timer-fill");
       const isLow = timeLeft <= 5;
 
       el.textContent = formatTime(timeLeft);
       el.classList.toggle("low", isLow);
-
-      const pct = Math.max(0, (timeLeft / tier.qTimeLimit) * 100);
-      fill.style.width = `${pct}%`;
+      fill.style.width = `${Math.max(0, (timeLeft / tier.qTimeLimit) * 100)}%`;
       fill.classList.toggle("low", isLow);
     }
 
@@ -1089,16 +1293,22 @@
 
     function submitAnswer() {
       if (!currentInput) return;
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       const correct = currentInput.trim() === tier.questions[qIdx].a;
 
       if (correct) {
         clearInterval(timerId);
+        const used = tier.qTimeLimit - timeLeft;
         const speedBonus = Math.round((timeLeft / tier.qTimeLimit) * tier.basePts);
         const earned = tier.basePts + speedBonus;
         tierScore += earned;
-        totalTimeUsed += (tier.qTimeLimit - timeLeft);
-        tierOutcomes.push(true);
+        totalTimeUsed += used;
+
+        let tile = "🟨";
+        if (used <= 5 || used / tier.qTimeLimit <= 0.3) tile = "⚡";
+        else if (used / tier.qTimeLimit <= 0.7) tile = "🟩";
+
+        tierOutcomes.push({ correct: true, timeUsed: used, tile });
         flashBox("flash-green");
         showPointsPop(earned);
         setGameMascot("happy", 550);
@@ -1114,7 +1324,7 @@
     }
 
     function advanceQuestion() {
-      const tier = PUZZLE.tiers[activeTierIdx];
+      const tier = DAILY_TIERS[activeTierIdx];
       qIdx++;
       if (qIdx >= tier.questions.length) {
         clearBoard();
@@ -1125,54 +1335,95 @@
     }
 
     function finishTier() {
-      const tier = PUZZLE.tiers[activeTierIdx];
-      const correctCount = tierOutcomes.filter(Boolean).length;
+      const tier = DAILY_TIERS[activeTierIdx];
+      const correctCount = tierOutcomes.filter(o => o.correct).length;
+      const maxPossible = tier.questions.length * tier.basePts * 2;
 
-      lastResult = {
+      const result = {
         id: tier.id,
         name: tier.name,
         correct: correctCount,
         total: tier.questions.length,
         timeUsed: totalTimeUsed,
-        score: tierScore
+        score: tierScore,
+        tiles: tierOutcomes.map(o => o.tile).join(""),
+        outcomes: tierOutcomes,
+        rank: getRank(correctCount, tierScore, maxPossible)
       };
 
-      savedResults[tier.id] = lastResult;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+      lastResult = result;
 
-      const mood = correctCount >= 4 ? "happy" : correctCount >= 2 ? "idle" : "sweat";
+      // Lock official daily score on first run only
+      if (!isPractice && !savedResults[tier.id]) {
+        savedResults[tier.id] = result;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+        recordDailyPlay();
+      }
+
+      renderResultsScreen(result, isPractice);
+    }
+
+    function renderResultsScreen(res, wasPractice) {
+      const tier = DAILY_TIERS[activeTierIdx];
+      const numStr = String(PUZZLE_NUMBER).padStart(2, "0");
+
+      document.getElementById("result-badge").textContent = wasPractice
+        ? `DAYSCARTES #${numStr} • PRACTICE`
+        : `DAYSCARTES #${numStr} • OFFICIAL`;
+      document.getElementById("result-tier-title").textContent = res.name;
+
+      const mood = res.correct >= 4 ? "happy" : res.correct >= 2 ? "idle" : "sweat";
       const quip =
-        correctCount === 5 ? '"Magnifique! Pure Cartesian perfection!"' :
-        correctCount >= 3 ? '"Tres bien! Your coordinates are aligned."' :
-        '"Even I needed scratch paper. Run it back!"';
+        res.correct === 5 ? '"Magnifique! Pure Cartesian perfection!"' :
+        res.correct >= 3 ? '"Tres bien! Your coordinates are aligned."' :
+        '"Even I needed scratch paper. Check the answers below!"';
 
       document.getElementById("result-mascot").innerHTML = getDescartesSVG(mood);
       document.getElementById("result-quip").textContent = quip;
-      document.getElementById("result-tier-title").textContent = tier.name;
-      document.getElementById("final-score").textContent = tierScore.toLocaleString();
+      document.getElementById("result-rank").textContent = res.rank;
+      document.getElementById("final-score").textContent = res.score.toLocaleString();
+      document.getElementById("result-tiles").textContent = res.tiles;
       document.getElementById("result-pills").innerHTML = `
-        <span class="stat-pill">${correctCount}/${tier.questions.length} CORRECT</span>
-        <span class="stat-pill">${formatTime(totalTimeUsed)} TOTAL</span>
+        <span class="stat-pill">${res.correct}/${res.total} CORRECT</span>
+        <span class="stat-pill">${formatTime(res.timeUsed)} TOTAL</span>
       `;
+
+      // Populate Standards-Aligned Answer Review
+      const reviewList = document.getElementById("review-list");
+      reviewList.classList.add("hidden");
+      document.getElementById("review-arrow").textContent = "▼";
+      reviewList.innerHTML = tier.questions.map((item, i) => {
+        const out = res.outcomes ? res.outcomes[i] : { correct: true, tile: "🟩" };
+        return `
+          <div class="review-item">
+            <div class="review-top">
+              <span>${out.tile} ${item.q}</span>
+              <span class="review-ans${out.correct ? "" : " missed"}">Ans: ${item.a}</span>
+            </div>
+            <span class="skill-tag">${item.tag}</span>
+          </div>
+        `;
+      }).join("");
 
       showScreen("results");
     }
 
     function copyShareText(singleResult, toastId) {
-      let lines = [`DaysCartes #${PUZZLE.number}`];
+      let lines = [`DaysCartes #${PUZZLE_NUMBER}`];
       if (singleResult) {
-        lines.push(`${getEmoji(singleResult.correct)} ${singleResult.name}: ${singleResult.correct}/${singleResult.total} (${formatTime(singleResult.timeUsed)})`);
-        lines.push(`Score: ${singleResult.score.toLocaleString()} | ${window.location.href}`);
+        lines.push(`${singleResult.name} — ${singleResult.rank}`);
+        lines.push(`${singleResult.tiles} • ${singleResult.score.toLocaleString()} pts (${singleResult.correct}/${singleResult.total} in ${formatTime(singleResult.timeUsed)})`);
+        lines.push(window.location.href);
       } else {
         let total = 0;
-        PUZZLE.tiers.forEach(t => {
+        DAILY_TIERS.forEach(t => {
           const r = savedResults[t.id];
           if (r) {
             total += r.score;
-            lines.push(`${getEmoji(r.correct)} ${r.name}: ${r.correct}/${r.total} (${formatTime(r.timeUsed)})`);
+            lines.push(`${t.name}: ${r.tiles} ${r.score.toLocaleString()} pts`);
           }
         });
-        lines.push(`Total Score: ${total.toLocaleString()} | ${window.location.href}`);
+        lines.push(`Total: ${total.toLocaleString()} pts | 🔥 ${stats.streak} | ${window.location.href}`);
       }
 
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
@@ -1182,13 +1433,18 @@
       });
     }
 
+    document.getElementById("btn-toggle-review").addEventListener("click", () => {
+      const list = document.getElementById("review-list");
+      const hidden = list.classList.toggle("hidden");
+      document.getElementById("review-arrow").textContent = hidden ? "▼" : "▲";
+    });
+
     document.getElementById("btn-back").addEventListener("click", () => {
       clearInterval(timerId);
       renderHub();
     });
-
     document.getElementById("btn-to-hub").addEventListener("click", renderHub);
-    document.getElementById("btn-replay").addEventListener("click", () => startTier(activeTierIdx));
+    document.getElementById("btn-replay").addEventListener("click", () => startTier(activeTierIdx, true));
     document.getElementById("btn-share").addEventListener("click", () => copyShareText(lastResult, "toast"));
     document.getElementById("btn-hub-share").addEventListener("click", () => copyShareText(null, "hub-toast"));
 
