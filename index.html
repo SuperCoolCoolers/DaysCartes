@@ -622,7 +622,7 @@
       padding: 3px 10px;
     }
 
-    /* Leaderboard Card & Submit Form */
+    /* Leaderboard Card & 3-Letter Initials Form */
     .lb-card {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -643,24 +643,34 @@
     }
     .lb-submit-row {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       padding: 10px;
       border-bottom: 1.5px solid rgba(22, 22, 20, 0.12);
       background: #fffbeb;
     }
+    .lb-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
     .lb-input {
-      flex: 1;
-      min-width: 0;
+      width: 96px;
       border: 2px solid var(--ink);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 8px 6px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: center;
       background: var(--surface);
       color: var(--ink);
     }
     .lb-post-btn {
+      flex: 1;
       background: var(--green);
       color: var(--ink);
       border: 2px solid var(--ink);
@@ -668,7 +678,7 @@
       border-radius: 9px;
       padding: 8px 12px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -689,7 +699,14 @@
     .lb-row:last-child { border-bottom: none; }
     .lb-row.me { background: #fef9c3; }
     .lb-rank { font-family: "JetBrains Mono", monospace; font-weight: 800; color: var(--muted); }
-    .lb-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-name {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .lb-score {
       font-family: "JetBrains Mono", monospace;
       font-weight: 800;
@@ -932,7 +949,8 @@
           <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);" id="result-lb-sub">LIVE</span>
         </div>
         <div class="lb-submit-row hidden" id="lb-submit-row">
-          <input class="lb-input" id="lb-name-input" type="text" maxlength="14" placeholder="Enter nickname..." />
+          <span class="lb-label">Initials:</span>
+          <input class="lb-input" id="lb-name-input" type="text" maxlength="3" autocomplete="off" spellcheck="false" placeholder="AAA" />
           <button class="lb-post-btn" id="btn-post-score" type="button">Post Score</button>
         </div>
         <div class="lb-rows" id="result-lb-rows">
@@ -993,6 +1011,17 @@
     const sbClient = sbConfigured
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
+
+    // --- 3-LETTER ARCADE INITIALS FILTER (CLASSROOM-SAFE) ---
+    const BLOCKED_INITIALS = new Set([
+      "ASS", "BUM", "COK", "COX", "CUM", "CNT", "DIK", "DIX", "FAG", "FCK",
+      "FUC", "FUK", "FUQ", "GAY", "HOE", "JIZ", "KKK", "KYS", "NIG", "NGR",
+      "PIS", "POO", "PNS", "SEX", "SHT", "SUC", "SUK", "TIT", "VAG", "WTF", "WTH"
+    ]);
+
+    function cleanInitials(raw) {
+      return String(raw || "").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3);
+    }
 
     // --- WEB AUDIO SYNTH SOUND ENGINE ---
     let audioCtx = null;
@@ -1064,10 +1093,6 @@
       return String(str).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
-    }
-
-    function cleanNickname(raw) {
-      return raw.replace(/[^a-zA-Z0-9 _-]/g, "").trim().slice(0, 14);
     }
 
     function parseMathValue(raw) {
@@ -1197,8 +1222,9 @@
       { id: "college",    tag: "04", name: "College", std: "AP Calc & LinAlg", qTimeLimit: 60, basePts: 400 }
     ];
 
-    // --- 7-DAY STANDARDS-ALIGNED PUZZLE BANK (140 VERIFIED QUESTIONS) ---
+    // --- 21-DAY STANDARDS-ALIGNED PUZZLE BANK (420 VERIFIED QUESTIONS) ---
     const PUZZLE_BANK = [
+      // DAY 1
       {
         elementary: [
           { q: "27 + 45 = ?", a: "72", tag: "2.NBT.B.5 • Place Value Addition" },
@@ -1229,6 +1255,7 @@
           { q: "Ways to choose 2 from 6 (6C2)", a: "15", tag: "Stats • Combinatorics" }
         ]
       },
+      // DAY 2
       {
         elementary: [
           { q: "68 + 54 = ?", a: "122", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1259,6 +1286,7 @@
           { q: "Evaluate: 5! ÷ 3!", a: "20", tag: "Stats • Permutations" }
         ]
       },
+      // DAY 3
       {
         elementary: [
           { q: "49 + 36 = ?", a: "85", tag: "2.NBT.B.5 • Place Value Addition" },
@@ -1289,6 +1317,7 @@
           { q: "Ways to choose 2 from 7 (7C2)", a: "21", tag: "Stats • Combinatorics" }
         ]
       },
+      // DAY 4
       {
         elementary: [
           { q: "83 + 29 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1319,6 +1348,7 @@
           { q: "2 × Expected value of a 6-sided die", a: "7", tag: "Stats • Expected Value" }
         ]
       },
+      // DAY 5
       {
         elementary: [
           { q: "56 + 67 = ?", a: "123", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1349,6 +1379,7 @@
           { q: "Ways to choose 3 from 5 (5C3)", a: "10", tag: "Stats • Combinatorics" }
         ]
       },
+      // DAY 6
       {
         elementary: [
           { q: "74 + 38 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1379,6 +1410,7 @@
           { q: "Evaluate: 4! + 3!", a: "30", tag: "Stats • Factorials" }
         ]
       },
+      // DAY 7
       {
         elementary: [
           { q: "95 + 48 = ?", a: "143", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1408,6 +1440,440 @@
           { q: "lim (x→6) of (x² − 36) / (x − 6)", a: "12", tag: "AP Calc • Analytical Limits" },
           { q: "Ways to choose 2 from 8 (8C2)", a: "28", tag: "Stats • Combinatorics" }
         ]
+      },
+      // DAY 8
+      {
+        elementary: [
+          { q: "38 + 47 = ?", a: "85", tag: "2.NBT.B.5 • Place Value Addition" },
+          { q: "8 × 7 = ?", a: "56", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "130 − 56 = ?", a: "74", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "108 ÷ 12 = ?", a: "9", tag: "3.OA.C.7 • Division Facts" },
+          { q: "What is 1/2 of 54?", a: "27", tag: "4.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 4x + 9 = 33", a: "6", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 10% of 240?", a: "24", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Area of triangle: base 12, height 5", a: "30", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: 4² − 3 × 2", a: "10", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "−9 + (−14) = ?", a: "-23", tag: "7.NS.A.1 • Integer Addition" }
+        ],
+        high: [
+          { q: "Larger root of x² − 5x − 14 = 0", a: "7", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = 3x² + 1, find f(3)", a: "28", tag: "SAT • Function Evaluation" },
+          { q: "log₂(64) = ?", a: "6", tag: "SAT • Logarithms" },
+          { q: "Slope through (1, 4) and (5, 16)", a: "3", tag: "SAT • Linear Equations" },
+          { q: "If 5x − y = 12 and x = 4, find y", a: "8", tag: "SAT • Systems of Equations" }
+        ],
+        college: [
+          { q: "d/dx (2x³ − 5x) at x = 3", a: "49", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀³ 3x² dx", a: "27", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[2, 5], [1, 6]]", a: "7", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→7) of (x² − 49) / (x − 7)", a: "14", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 5 (5C2)", a: "10", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 9
+      {
+        elementary: [
+          { q: "64 + 78 = ?", a: "142", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "9 × 11 = ?", a: "99", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "105 − 38 = ?", a: "67", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "135 ÷ 9 = ?", a: "15", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of a square with side 13", a: "52", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 8x − 11 = 45", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 50% of 94?", a: "47", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Mean of 6, 10, 14, 18", a: "12", tag: "6.SP.B.5 • Measures of Center" },
+          { q: "Evaluate: −5 × 9", a: "-45", tag: "7.NS.A.2 • Multiplying Integers" },
+          { q: "Square root of 144", a: "12", tag: "8.EE.A.2 • Square Roots" }
+        ],
+        high: [
+          { q: "Smaller root of x² − 10x + 21 = 0", a: "3", tag: "SAT • Quadratic Factoring" },
+          { q: "If 2ˣ = 64, find x", a: "6", tag: "SAT • Exponential Equations" },
+          { q: "Distance from (0, 0) to (9, 12)", a: "15", tag: "SAT • Distance Formula" },
+          { q: "y-intercept of 3y = 9x − 18", a: "-6", tag: "SAT • Slope-Intercept Form" },
+          { q: "Sum of angles in a quadrilateral (deg)", a: "360", tag: "SAT • Polygon Geometry" }
+        ],
+        college: [
+          { q: "d/dx (4x² + 7x) at x = 2", a: "23", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₁⁴ 2x dx", a: "15", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (3, 4) and (2, 5)", a: "26", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→0) of sin(3x) / x", a: "3", tag: "AP Calc • Trig Limits" },
+          { q: "Evaluate: 6! ÷ 4!", a: "30", tag: "Stats • Permutations" }
+        ]
+      },
+      // DAY 10
+      {
+        elementary: [
+          { q: "57 + 66 = ?", a: "123", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "14 × 5 = ?", a: "70", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "140 − 65 = ?", a: "75", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "156 ÷ 12 = ?", a: "13", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Area of rectangle: 9 by 11", a: "99", tag: "3.MD.C.7 • Area of Rectangles" }
+        ],
+        middle: [
+          { q: "Solve for x: 3(x + 4) = 27", a: "5", tag: "7.EE.B.4 • Distributive Property" },
+          { q: "What is 35% of 200?", a: "70", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: 2⁴ + 3²", a: "25", tag: "6.EE.A.1 • Exponents" },
+          { q: "Evaluate: −18 − (−7)", a: "-11", tag: "7.NS.A.1 • Subtracting Integers" },
+          { q: "Ratio 2:7 = x:28, find x", a: "8", tag: "7.RP.A.2 • Proportional Reasoning" }
+        ],
+        high: [
+          { q: "Vertex x-coord of y = x² − 12x + 7", a: "6", tag: "SAT • Parabola Vertex" },
+          { q: "If f(x) = 5x − 8, find f(6)", a: "22", tag: "SAT • Function Evaluation" },
+          { q: "log₁₀(10000) = ?", a: "4", tag: "SAT • Logarithms" },
+          { q: "Evaluate: sin(30°) × 10", a: "5", tag: "SAT • Unit Circle Trig" },
+          { q: "Slope of line 6x + 3y = 15", a: "-2", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (x⁴ − 2x²) at x = 2", a: "24", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀² (4x + 3) dx", a: "14", tag: "AP Calc • Definite Integrals" },
+          { q: "Trace of matrix [[8, 3], [1, 5]]", a: "13", tag: "LinAlg • Matrix Trace" },
+          { q: "lim (x→8) of (x² − 64) / (x − 8)", a: "16", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 3 from 6 (6C3)", a: "20", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 11
+      {
+        elementary: [
+          { q: "89 + 34 = ?", a: "123", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "7 × 13 = ?", a: "91", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "160 − 83 = ?", a: "77", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "112 ÷ 8 = ?", a: "14", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 3/4 of 48?", a: "36", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 5x − 13 = 22", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 60% of 75?", a: "45", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Volume of a cube with side 5", a: "125", tag: "6.G.A.2 • Volume of Prisms" },
+          { q: "Evaluate: |−21| − 9", a: "12", tag: "6.NS.C.7 • Absolute Value" },
+          { q: "Median of 5, 11, 18, 24, 31", a: "18", tag: "6.SP.B.5 • Measures of Center" }
+        ],
+        high: [
+          { q: "Positive root of x² − 81 = 0", a: "9", tag: "SAT • Difference of Squares" },
+          { q: "If 3^(x−1) = 27, find x", a: "4", tag: "SAT • Exponential Equations" },
+          { q: "Evaluate: cos(60°) × 8", a: "4", tag: "SAT • Unit Circle Trig" },
+          { q: "Midpoint y-coord of (2,5) & (8,13)", a: "9", tag: "SAT • Midpoint Formula" },
+          { q: "If 4a = 3b and b = 12, find a", a: "9", tag: "SAT • Ratios & Proportions" }
+        ],
+        college: [
+          { q: "Second derivative of x⁴ at x = 2", a: "48", tag: "AP Calc • Higher Derivatives" },
+          { q: "Evaluate ∫₀⁵ 6 dx", a: "30", tag: "AP Calc • Constant Integrals" },
+          { q: "Determinant of [[7, 3], [2, 4]]", a: "22", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→2) of (x³ − 8) / (x − 2)", a: "12", tag: "AP Calc • Analytical Limits" },
+          { q: "Evaluate: 5! ÷ 4!", a: "5", tag: "Stats • Factorials" }
+        ]
+      },
+      // DAY 12
+      {
+        elementary: [
+          { q: "46 + 79 = ?", a: "125", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "12 × 9 = ?", a: "108", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "210 − 85 = ?", a: "125", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "147 ÷ 7 = ?", a: "21", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Minutes in 1.5 hours", a: "90", tag: "4.MD.A.1 • Time Conversion" }
+        ],
+        middle: [
+          { q: "Solve for x: x/3 + 5 = 11", a: "18", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 80% of 45?", a: "36", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Hypotenuse of legs 6 & 8", a: "10", tag: "8.G.B.7 • Pythagorean Theorem" },
+          { q: "Evaluate: 4² − 2⁵", a: "-16", tag: "8.EE.A.1 • Exponents & Negatives" },
+          { q: "Supplementary angle to 132°", a: "48", tag: "7.G.B.5 • Angle Relationships" }
+        ],
+        high: [
+          { q: "Sum of roots of x² − 13x + 30 = 0", a: "13", tag: "SAT • Vieta's Formulas" },
+          { q: "If f(x) = x² − 4x, find f(6)", a: "12", tag: "SAT • Function Evaluation" },
+          { q: "log₄(16) = ?", a: "2", tag: "SAT • Logarithms" },
+          { q: "Area of circle r=4 (divide by π)", a: "16", tag: "SAT • Circle Geometry" },
+          { q: "Slope through (−1, 2) and (3, 14)", a: "3", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (3x³ − 2x) at x = 2", a: "34", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀³ 2x dx", a: "9", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (6, −2) and (3, 4)", a: "10", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→0) of sin(7x) / x", a: "7", tag: "AP Calc • Trig Limits" },
+          { q: "Ways to choose 2 from 9 (9C2)", a: "36", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 13
+      {
+        elementary: [
+          { q: "73 + 58 = ?", a: "131", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "8 × 14 = ?", a: "112", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "125 − 49 = ?", a: "76", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "144 ÷ 9 = ?", a: "16", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 4/5 of 35?", a: "28", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 9x − 4 = 50", a: "6", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 15% of 60?", a: "9", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Trapezoid area: b₁=8, b₂=12, h=5", a: "50", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: −7 × 6 + 15", a: "-27", tag: "7.NS.A.2 • Integer Operations" },
+          { q: "Cube root of 64", a: "4", tag: "8.EE.A.2 • Cube Roots" }
+        ],
+        high: [
+          { q: "Product of roots of x² − 9x + 14 = 0", a: "14", tag: "SAT • Vieta's Formulas" },
+          { q: "If 5ˣ = 125, find x", a: "3", tag: "SAT • Exponential Equations" },
+          { q: "Evaluate: cos(180°)", a: "-1", tag: "SAT • Unit Circle Trig" },
+          { q: "Circumference of circle r=7 (÷ π)", a: "14", tag: "SAT • Circle Geometry" },
+          { q: "If 2x − 5y = 11 and y = 1, find x", a: "8", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (x² + 8x − 3) at x = 4", a: "16", tag: "AP Calc • Derivatives" },
+          { q: "Evaluate ∫₁² 4x³ dx", a: "15", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[5, 4], [2, 3]]", a: "7", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→9) of (x² − 81) / (x − 9)", a: "18", tag: "AP Calc • Analytical Limits" },
+          { q: "Evaluate: 4! − 3!", a: "18", tag: "Stats • Factorials" }
+        ]
+      },
+      // DAY 14
+      {
+        elementary: [
+          { q: "88 + 47 = ?", a: "135", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "16 × 5 = ?", a: "80", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "190 − 76 = ?", a: "114", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "162 ÷ 9 = ?", a: "18", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of rectangle: 14 by 6", a: "40", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 6x + 7 = 55", a: "8", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 5% of 180?", a: "9", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: (2 + 6)² ÷ 8", a: "8", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "Complementary angle to 47°", a: "43", tag: "7.G.B.5 • Angle Relationships" },
+          { q: "Range of 9, 27, 13, 34, 18", a: "25", tag: "6.SP.B.5 • Measures of Spread" }
+        ],
+        high: [
+          { q: "Larger root of x² − 2x − 15 = 0", a: "5", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = 2x − 9, find f(−3)", a: "-15", tag: "SAT • Function Evaluation" },
+          { q: "log₂(16) = ?", a: "4", tag: "SAT • Logarithms" },
+          { q: "Hypotenuse of legs 7 & 24", a: "25", tag: "SAT • Right Triangles" },
+          { q: "If 3x + 4y = 26 and x = 6, find y", a: "2", tag: "SAT • Systems of Equations" }
+        ],
+        college: [
+          { q: "d/dx (5x² − 3x) at x = 3", a: "27", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀² 6x dx", a: "12", tag: "AP Calc • Definite Integrals" },
+          { q: "Trace of matrix [[11, 4], [2, 6]]", a: "17", tag: "LinAlg • Matrix Trace" },
+          { q: "lim (x→10) of (x² − 100) / (x − 10)", a: "20", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 10 (10C2)", a: "45", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 15
+      {
+        elementary: [
+          { q: "65 + 49 = ?", a: "114", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "9 × 12 = ?", a: "108", tag: "3.OA.C.7 • Multiplication Fluency" },
+          { q: "115 − 58 = ?", a: "57", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "128 ÷ 8 = ?", a: "16", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 2/3 of 27?", a: "18", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 4x − 15 = 21", a: "9", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 45% of 200?", a: "90", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Area of triangle: base 14, height 8", a: "56", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: 3³ − 5 × 4", a: "7", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "−25 + 17 = ?", a: "-8", tag: "7.NS.A.1 • Integer Addition" }
+        ],
+        high: [
+          { q: "Smaller root of x² − 8x + 12 = 0", a: "2", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = x² + 5, find f(−4)", a: "21", tag: "SAT • Function Evaluation" },
+          { q: "log₃(81) = ?", a: "4", tag: "SAT • Logarithms" },
+          { q: "Slope through (3, 1) and (7, 13)", a: "3", tag: "SAT • Linear Equations" },
+          { q: "y-intercept of 4y = 8x + 20", a: "5", tag: "SAT • Slope-Intercept Form" }
+        ],
+        college: [
+          { q: "d/dx (x³ + 6x) at x = 3", a: "33", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀¹ 5x⁴ dx", a: "1", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[8, 2], [3, 2]]", a: "10", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→0) of sin(4x) / x", a: "4", tag: "AP Calc • Trig Limits" },
+          { q: "Ways to choose 3 from 7 (7C3)", a: "35", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 16
+      {
+        elementary: [
+          { q: "77 + 68 = ?", a: "145", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "13 × 6 = ?", a: "78", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "170 − 84 = ?", a: "86", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "140 ÷ 7 = ?", a: "20", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of a square with side 15", a: "60", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 2(x + 7) = 32", a: "9", tag: "7.EE.B.4 • Distributive Property" },
+          { q: "What is 25% of 120?", a: "30", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Mean of 7, 11, 15, 19", a: "13", tag: "6.SP.B.5 • Measures of Center" },
+          { q: "Evaluate: −4 × (−12)", a: "48", tag: "7.NS.A.2 • Multiplying Integers" },
+          { q: "Square root of 196", a: "14", tag: "8.EE.A.2 • Square Roots" }
+        ],
+        high: [
+          { q: "Vertex x-coord of y = x² − 10x + 9", a: "5", tag: "SAT • Parabola Vertex" },
+          { q: "If 2ˣ = 128, find x", a: "7", tag: "SAT • Exponential Equations" },
+          { q: "Distance from (1, 2) to (4, 6)", a: "5", tag: "SAT • Distance Formula" },
+          { q: "Evaluate: sin(270°)", a: "-1", tag: "SAT • Unit Circle Trig" },
+          { q: "If 5a = 2b and b = 15, find a", a: "6", tag: "SAT • Ratios & Proportions" }
+        ],
+        college: [
+          { q: "Second derivative of 2x³ at x = 3", a: "36", tag: "AP Calc • Higher Derivatives" },
+          { q: "Evaluate ∫₁³ 3x² dx", a: "26", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (4, 5) and (2, −1)", a: "3", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→4) of (x² − 16) / (x − 4)", a: "8", tag: "AP Calc • Analytical Limits" },
+          { q: "Evaluate: 6! ÷ 5!", a: "6", tag: "Stats • Factorials" }
+        ]
+      },
+      // DAY 17
+      {
+        elementary: [
+          { q: "59 + 83 = ?", a: "142", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "15 × 8 = ?", a: "120", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "135 − 68 = ?", a: "67", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "165 ÷ 11 = ?", a: "15", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Area of rectangle: 13 by 6", a: "78", tag: "3.MD.C.7 • Area of Rectangles" }
+        ],
+        middle: [
+          { q: "Solve for x: 7x + 3 = 52", a: "7", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 30% of 90?", a: "27", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: 5² + 2³", a: "33", tag: "6.EE.A.1 • Exponents" },
+          { q: "Evaluate: −11 − (−16)", a: "5", tag: "7.NS.A.1 • Subtracting Integers" },
+          { q: "Ratio 4:9 = x:36, find x", a: "16", tag: "7.RP.A.2 • Proportional Reasoning" }
+        ],
+        high: [
+          { q: "Positive root of x² − 121 = 0", a: "11", tag: "SAT • Difference of Squares" },
+          { q: "If f(x) = 4x + 3, find f(8)", a: "35", tag: "SAT • Function Evaluation" },
+          { q: "log₆(36) = ?", a: "2", tag: "SAT • Logarithms" },
+          { q: "Area of circle r=6 (divide by π)", a: "36", tag: "SAT • Circle Geometry" },
+          { q: "Slope of line 9x + 3y = 12", a: "-3", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (x⁴ + 3x) at x = 2", a: "35", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀⁴ 2x dx", a: "16", tag: "AP Calc • Definite Integrals" },
+          { q: "Trace of matrix [[9, 1], [5, 8]]", a: "17", tag: "LinAlg • Matrix Trace" },
+          { q: "lim (x→3) of (x³ − 27) / (x − 3)", a: "27", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 4 (4C2)", a: "6", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 18
+      {
+        elementary: [
+          { q: "94 + 38 = ?", a: "132", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "7 × 14 = ?", a: "98", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "220 − 95 = ?", a: "125", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "144 ÷ 6 = ?", a: "24", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 5/6 of 42?", a: "35", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: x/5 + 4 = 10", a: "30", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 70% of 60?", a: "42", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Volume of a cube with side 3", a: "27", tag: "6.G.A.2 • Volume of Prisms" },
+          { q: "Evaluate: |−19| − 11", a: "8", tag: "6.NS.C.7 • Absolute Value" },
+          { q: "Median of 2, 8, 15, 22, 29", a: "15", tag: "6.SP.B.5 • Measures of Center" }
+        ],
+        high: [
+          { q: "Sum of roots of x² − 15x + 44 = 0", a: "15", tag: "SAT • Vieta's Formulas" },
+          { q: "If 4^(x−1) = 16, find x", a: "3", tag: "SAT • Exponential Equations" },
+          { q: "Midpoint x-coord of (−2,4) & (10,6)", a: "4", tag: "SAT • Midpoint Formula" },
+          { q: "Circumference of circle r=8 (÷ π)", a: "16", tag: "SAT • Circle Geometry" },
+          { q: "If 4x − y = 19 and x = 5, find y", a: "1", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (6x² − 4x) at x = 2", a: "20", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀² (3x² + 1) dx", a: "10", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[9, 2], [4, 2]]", a: "10", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→0) of sin(8x) / x", a: "8", tag: "AP Calc • Trig Limits" },
+          { q: "Evaluate: 5! − 4!", a: "96", tag: "Stats • Factorials" }
+        ]
+      },
+      // DAY 19
+      {
+        elementary: [
+          { q: "48 + 86 = ?", a: "134", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "11 × 13 = ?", a: "143", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "165 − 79 = ?", a: "86", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "152 ÷ 8 = ?", a: "19", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Minutes in 3.5 hours", a: "210", tag: "4.MD.A.1 • Time Conversion" }
+        ],
+        middle: [
+          { q: "Solve for x: 5x − 8 = 37", a: "9", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 15% of 120?", a: "18", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Hypotenuse of legs 9 & 12", a: "15", tag: "8.G.B.7 • Pythagorean Theorem" },
+          { q: "Evaluate: 6² − 4²", a: "20", tag: "8.EE.A.1 • Exponents" },
+          { q: "Supplementary angle to 84°", a: "96", tag: "7.G.B.5 • Angle Relationships" }
+        ],
+        high: [
+          { q: "Product of roots of x² − 8x + 15 = 0", a: "15", tag: "SAT • Vieta's Formulas" },
+          { q: "If f(x) = 3x² − 10, find f(3)", a: "17", tag: "SAT • Function Evaluation" },
+          { q: "log₂(8) = ?", a: "3", tag: "SAT • Logarithms" },
+          { q: "Evaluate: tan(45°) + cos(0°)", a: "2", tag: "SAT • Unit Circle Trig" },
+          { q: "Slope through (2, −1) and (6, 15)", a: "4", tag: "SAT • Linear Equations" }
+        ],
+        college: [
+          { q: "d/dx (2x³ + 4x²) at x = 2", a: "40", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀³ 4x dx", a: "18", tag: "AP Calc • Definite Integrals" },
+          { q: "Dot product of (7, 1) and (2, 5)", a: "19", tag: "LinAlg • Vector Dot Product" },
+          { q: "lim (x→11) of (x² − 121) / (x − 11)", a: "22", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 3 from 8 (8C3)", a: "56", tag: "Stats • Combinatorics" }
+        ]
+      },
+      // DAY 20
+      {
+        elementary: [
+          { q: "87 + 55 = ?", a: "142", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "9 × 14 = ?", a: "126", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "185 − 98 = ?", a: "87", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "180 ÷ 12 = ?", a: "15", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "What is 3/8 of 40?", a: "15", tag: "5.NF.B.4 • Fraction of a Whole" }
+        ],
+        middle: [
+          { q: "Solve for x: 3x + 14 = 41", a: "9", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 40% of 85?", a: "34", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Trapezoid area: b₁=5, b₂=9, h=6", a: "42", tag: "6.G.A.1 • Area of Polygons" },
+          { q: "Evaluate: −9 × 4 + 20", a: "-16", tag: "7.NS.A.2 • Integer Operations" },
+          { q: "Cube root of 125", a: "5", tag: "8.EE.A.2 • Cube Roots" }
+        ],
+        high: [
+          { q: "Larger root of x² − 4x − 21 = 0", a: "7", tag: "SAT • Quadratic Factoring" },
+          { q: "If 6ˣ = 216, find x", a: "3", tag: "SAT • Exponential Equations" },
+          { q: "Evaluate: sin(90°) + 4", a: "5", tag: "SAT • Unit Circle Trig" },
+          { q: "Area of circle r=5 (divide by π)", a: "25", tag: "SAT • Circle Geometry" },
+          { q: "If 5x + 2y = 24 and x = 4, find y", a: "2", tag: "SAT • Systems of Equations" }
+        ],
+        college: [
+          { q: "d/dx (x³ − 9x) at x = 4", a: "39", tag: "AP Calc • Derivatives" },
+          { q: "Evaluate ∫₁³ (2x + 1) dx", a: "10", tag: "AP Calc • Definite Integrals" },
+          { q: "Determinant of [[6, 5], [2, 4]]", a: "14", tag: "LinAlg • 2×2 Determinants" },
+          { q: "lim (x→0) of sin(9x) / x", a: "9", tag: "AP Calc • Trig Limits" },
+          { q: "Evaluate: 4! ÷ 2!", a: "12", tag: "Stats • Permutations" }
+        ]
+      },
+      // DAY 21
+      {
+        elementary: [
+          { q: "96 + 67 = ?", a: "163", tag: "3.NBT.A.2 • Multi-Digit Addition" },
+          { q: "12 × 13 = ?", a: "156", tag: "4.NBT.B.5 • Multi-Digit Multiplication" },
+          { q: "250 − 86 = ?", a: "164", tag: "3.NBT.A.2 • Subtraction Within 1000" },
+          { q: "192 ÷ 12 = ?", a: "16", tag: "4.NBT.B.6 • Whole-Number Quotients" },
+          { q: "Perimeter of rectangle: 15 by 8", a: "46", tag: "3.MD.D.8 • Perimeter" }
+        ],
+        middle: [
+          { q: "Solve for x: 8x − 13 = 51", a: "8", tag: "7.EE.B.4 • Two-Step Equations" },
+          { q: "What is 15% of 140?", a: "21", tag: "6.RP.A.3 • Percent Problems" },
+          { q: "Evaluate: (4 + 5)² ÷ 9", a: "9", tag: "6.EE.A.1 • Order of Operations" },
+          { q: "Complementary angle to 19°", a: "71", tag: "7.G.B.5 • Angle Relationships" },
+          { q: "Range of 12, 41, 17, 29, 8", a: "33", tag: "6.SP.B.5 • Measures of Spread" }
+        ],
+        high: [
+          { q: "Smaller root of x² − 11x + 28 = 0", a: "4", tag: "SAT • Quadratic Factoring" },
+          { q: "If f(x) = 5x − 12, find f(−1)", a: "-17", tag: "SAT • Function Evaluation" },
+          { q: "log₅(25) = ?", a: "2", tag: "SAT • Logarithms" },
+          { q: "Hypotenuse of legs 10 & 24", a: "26", tag: "SAT • Right Triangles" },
+          { q: "y-intercept of 5y = 10x − 35", a: "-7", tag: "SAT • Slope-Intercept Form" }
+        ],
+        college: [
+          { q: "d/dx (4x² − 6x) at x = 5", a: "34", tag: "AP Calc • Power Rule" },
+          { q: "Evaluate ∫₀² 8x³ dx", a: "32", tag: "AP Calc • Definite Integrals" },
+          { q: "Trace of matrix [[12, 7], [3, 9]]", a: "21", tag: "LinAlg • Matrix Trace" },
+          { q: "lim (x→12) of (x² − 144) / (x − 12)", a: "24", tag: "AP Calc • Analytical Limits" },
+          { q: "Ways to choose 2 from 11 (11C2)", a: "55", tag: "Stats • Combinatorics" }
+        ]
       }
     ];
 
@@ -1436,12 +1902,12 @@
     const STORAGE_KEY = `dayscartes_daily_${TODAY_KEY}`;
     const SUBMITTED_KEY = `dayscartes_lb_posted_${TODAY_KEY}`;
     const STATS_KEY = "dayscartes_stats_v1";
-    const NAME_KEY = "dayscartes_player_name";
+    const NAME_KEY = "dayscartes_player_initials";
 
     let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let postedTiers = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || "{}");
     let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{"streak":0,"maxStreak":0,"lastDate":""}');
-    let savedNickname = localStorage.getItem(NAME_KEY) || "";
+    let savedInitials = cleanInitials(localStorage.getItem(NAME_KEY) || "");
 
     function recordDailyPlay() {
       if (stats.lastDate === TODAY_KEY) return;
@@ -1487,7 +1953,7 @@
         return `
           <div class="lb-row${isMe ? " me" : ""}">
             <span class="lb-rank">${rankLabel}</span>
-            <span class="lb-name">${escapeHtml(row.player_name)} <span style="font-size:0.75rem;">${escapeHtml(row.tiles || "")}</span></span>
+            <span class="lb-name">${escapeHtml(row.player_name)} <span style="font-size:0.75rem;letter-spacing:0;">${escapeHtml(row.tiles || "")}</span></span>
             <span class="lb-score">${row.score.toLocaleString()} <span style="color:var(--muted);font-weight:600;">(${formatTime(row.time_used)})</span></span>
           </div>
         `;
@@ -1497,11 +1963,19 @@
     async function submitToLeaderboard(result) {
       const inputEl = document.getElementById("lb-name-input");
       const btnEl = document.getElementById("btn-post-score");
-      const cleanName = cleanNickname(inputEl.value);
+      const initials = cleanInitials(inputEl.value);
+      inputEl.value = initials;
 
-      if (cleanName.length < 2) {
+      if (initials.length !== 3) {
         inputEl.focus();
-        document.getElementById("toast").textContent = "Enter a nickname (2–14 letters/numbers).";
+        document.getElementById("toast").textContent = "Enter 3 letters (A–Z).";
+        return;
+      }
+      if (BLOCKED_INITIALS.has(initials)) {
+        inputEl.focus();
+        inputEl.select();
+        playSound("wrong");
+        document.getElementById("toast").textContent = "Please choose different initials.";
         return;
       }
       if (!sbClient) {
@@ -1517,7 +1991,7 @@
         .insert([{
           puzzle_date: TODAY_KEY,
           tier: result.id,
-          player_name: cleanName,
+          player_name: initials,
           score: result.score,
           correct: result.correct,
           time_used: result.timeUsed,
@@ -1533,17 +2007,22 @@
         return;
       }
 
-      savedNickname = cleanName;
-      localStorage.setItem(NAME_KEY, savedNickname);
-      postedTiers[result.id] = { rowId: data?.id || true, name: cleanName };
+      savedInitials = initials;
+      localStorage.setItem(NAME_KEY, savedInitials);
+      postedTiers[result.id] = { rowId: data?.id || true, name: initials };
       localStorage.setItem(SUBMITTED_KEY, JSON.stringify(postedTiers));
 
       playSound("correct");
       document.getElementById("lb-submit-row").classList.add("hidden");
-      document.getElementById("toast").textContent = `Posted as ${cleanName}!`;
+      document.getElementById("toast").textContent = `Posted as ${initials}!`;
       setTimeout(() => document.getElementById("toast").textContent = "", 2500);
       loadLeaderboard(result.id, document.getElementById("result-lb-rows"), 10);
     }
+
+    // Auto-uppercase & strip non-letters as user types initials
+    document.getElementById("lb-name-input").addEventListener("input", (e) => {
+      e.target.value = cleanInitials(e.target.value);
+    });
 
     // --- LEADERBOARD MODAL ---
     let modalTier = "elementary";
@@ -1979,7 +2458,7 @@
 
       submitRow.classList.toggle("hidden", !canPost);
       if (canPost) {
-        nameInput.value = savedNickname;
+        nameInput.value = savedInitials;
         postBtn.disabled = false;
         postBtn.textContent = "Post Score";
       }
