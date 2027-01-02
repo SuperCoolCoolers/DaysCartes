@@ -69,11 +69,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .hub-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .hub-meta-right { display: flex; align-items: center; gap: 6px; }
     .brand-badge {
       display: inline-block;
       font-family: "JetBrains Mono", monospace;
@@ -110,17 +106,169 @@
     }
     .sound-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Mascot */
+    /* Hero Mascot Stage (Home Screen) */
+    .hero-stage {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(22, 22, 20, 0.06) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+
+    h1.logo {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .mascot-hero-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 8px;
+    }
+    .mascot-btn {
+      width: 108px;
+      height: 108px;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      overflow: visible;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+      transition: transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mascot-btn:hover { transform: scale(1.04) rotate(-1deg); }
+    .mascot-btn.boing {
+      animation: mascotBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-1.5deg); }
+    }
+    @keyframes mascotBoing {
+      0% { transform: scale(1, 1) translateY(0); }
+      25% { transform: scale(1.14, 0.88) translateY(4px); }
+      55% { transform: scale(0.92, 1.12) translateY(-10px) rotate(3deg); }
+      80% { transform: scale(1.03, 0.98) translateY(0); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+
+    /* Floating Math Doodles around Mascot */
+    .math-doodle {
+      position: absolute;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 8px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+    .doodle-1 { top: -4px; left: -34px; background: var(--t-elem-bg); animation: driftA 3.2s ease-in-out infinite; }
+    .doodle-2 { top: 8px; right: -36px; background: var(--t-col-bg); animation: driftB 3.6s ease-in-out infinite; }
+    .doodle-3 { bottom: 4px; left: -28px; background: var(--t-high-bg); animation: driftB 2.9s ease-in-out infinite; }
+
+    @keyframes driftA {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-5px) rotate(-2deg); }
+    }
+    @keyframes driftB {
+      0%, 100% { transform: translateY(0) rotate(7deg); }
+      50% { transform: translateY(-6px) rotate(13deg); }
+    }
+
+    /* SVG Internal Animations */
+    .svg-eyes-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.2s infinite;
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%, 97% { transform: scaleY(0.1); }
+    }
+    .svg-wave-arm {
+      transform-box: fill-box;
+      transform-origin: 20% 85%;
+      animation: chalkWave 1.8s ease-in-out infinite;
+    }
+    @keyframes chalkWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(14deg); }
+      50% { transform: rotate(-6deg); }
+      75% { transform: rotate(10deg); }
+    }
+    .svg-stache {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: stacheTwitch 5s ease-in-out infinite;
+    }
+    @keyframes stacheTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      91% { transform: rotate(-4deg); }
+      94% { transform: rotate(4deg); }
+      97% { transform: rotate(0deg); }
+    }
+
+    .hero-quip {
+      display: inline-block;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .tap-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+
+    /* Results Mascot Row */
     .mascot-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .mascot-wrap {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
@@ -129,12 +277,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
-      animation: bob 2.6s ease-in-out infinite;
-    }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(-1.5deg); }
+      animation: mascotFloat 2.6s ease-in-out infinite;
     }
     .speech-bubble {
       position: relative;
@@ -161,9 +304,10 @@
       border-left: 2px solid var(--ink);
       border-bottom: 2px solid var(--ink);
     }
+
     .mini-mascot-wrap {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
@@ -174,30 +318,23 @@
       overflow: hidden;
       transition: background-color 0.15s, transform 0.15s;
     }
-    .mini-mascot-wrap.happy { background: var(--t-elem-bg); transform: scale(1.1); }
-    .mini-mascot-wrap.oops { background: #fee2e2; transform: rotate(-6deg); }
+    .mini-mascot-wrap.happy { background: var(--t-elem-bg); transform: scale(1.12); }
+    .mini-mascot-wrap.oops { background: #fee2e2; transform: rotate(-7deg); }
     .mini-mascot-wrap.sweat { background: #ffedd5; }
 
-    /* Brand Header */
-    .brand-header { text-align: center; margin-bottom: 14px; }
-    h1.logo {
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
+    /* Brand Header (Results) */
+    .brand-header { text-align: center; margin-bottom: 10px; }
     .countdown-line {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     /* Tier Hub Cards */
-    .tier-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .tier-list { display: grid; gap: 10px; margin-bottom: 12px; }
     .tier-card {
       width: 100%;
       text-align: left;
@@ -206,7 +343,7 @@
       align-items: center;
       background: var(--surface);
       color: var(--ink);
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 2px solid var(--ink);
       box-shadow: 0 4px 0 var(--ink);
@@ -597,13 +734,21 @@
         </div>
       </div>
 
-      <div class="brand-header">
-        <h1 class="logo">DaysCartes</h1>
-      </div>
-
-      <div class="mascot-row">
-        <div class="mascot-wrap" id="hub-mascot"></div>
-        <div class="speech-bubble" id="hub-quip">"I think, therefore I math."</div>
+      <!-- HERO MASCOT STAGE -->
+      <div class="hero-stage">
+        <div class="hero-content">
+          <h1 class="logo">DaysCartes</h1>
+          <div class="mascot-hero-wrap">
+            <span class="math-doodle doodle-1">π</span>
+            <span class="math-doodle doodle-2">x²</span>
+            <span class="math-doodle doodle-3">∫</span>
+            <button class="mascot-btn" id="hub-mascot-btn" type="button" aria-label="Poke René Descartes"></button>
+          </div>
+          <div>
+            <div class="hero-quip" id="hub-quip">"I think, therefore I math."</div>
+          </div>
+          <div class="tap-hint">Tap René • Pick a tier below</div>
+        </div>
       </div>
 
       <div class="tier-list" id="tier-hub"></div>
@@ -673,12 +818,12 @@
 
     <!-- RESULTS SCREEN -->
     <div id="screen-results" class="hidden">
-      <div class="brand-header" style="margin-bottom: 10px;">
+      <div class="brand-header">
         <div class="brand-badge" id="result-badge">DAYSCARTES #01</div>
-        <h1 class="logo" id="result-tier-title" style="font-size: 1.85rem; margin-top: 6px;">Elementary</h1>
+        <h1 class="logo" id="result-tier-title" style="font-size: 1.85rem; margin-top: 6px; margin-bottom: 0;">Elementary</h1>
       </div>
 
-      <div class="mascot-row" style="margin-bottom: 12px;">
+      <div class="mascot-row">
         <div class="mascot-wrap" id="result-mascot"></div>
         <div class="speech-bubble" id="result-quip">"Pure Cartesian perfection!"</div>
       </div>
@@ -743,6 +888,9 @@
       if (isMuted) return;
       if (name === "click") {
         playTone(540, 0.045, "triangle", 0.06);
+      } else if (name === "boop") {
+        playTone(440, 0.07, "sine", 0.08, 0);
+        playTone(660, 0.11, "sine", 0.08, 0.05);
       } else if (name === "correct") {
         playTone(523.25, 0.11, "sine", 0.09, 0);
         playTone(783.99, 0.18, "sine", 0.09, 0.07);
@@ -799,36 +947,47 @@
       return false;
     }
 
-    // --- SILLY RENÉ DESCARTES SVG MASCOT ---
-    function getDescartesSVG(mood = "idle") {
+    // --- ANIMATED RENÉ DESCARTES MASCOT SVG ---
+    function getDescartesSVG(mood = "idle", showHand = false) {
       let eyes = `
-        <circle cx="41" cy="47" r="3.4" fill="#161614"/>
-        <circle cx="59" cy="47" r="3.4" fill="#161614"/>
-        <circle cx="42.2" cy="45.8" r="1.1" fill="#ffffff"/>
-        <circle cx="60.2" cy="45.8" r="1.1" fill="#ffffff"/>
-        <path d="M35 41 Q41 38 46 41" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M54 41 Q59 38 65 41" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="svg-eyes-blink">
+          <circle cx="41" cy="47" r="3.6" fill="#161614"/>
+          <circle cx="59" cy="47" r="3.6" fill="#161614"/>
+          <circle cx="42.3" cy="45.6" r="1.2" fill="#ffffff"/>
+          <circle cx="60.3" cy="45.6" r="1.2" fill="#ffffff"/>
+        </g>
+        <path d="M35 40 Q41 37 46 40" fill="none" stroke="#161614" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M54 40 Q59 37 65 40" fill="none" stroke="#161614" stroke-width="2.3" stroke-linecap="round"/>
       `;
-      let mouth = `<path d="M45 64 Q50 67 55 64" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round"/>`;
+      let mouth = `<path d="M45 64 Q50 68 55 64" fill="none" stroke="#161614" stroke-width="2.3" stroke-linecap="round"/>`;
       let extra = "";
 
       if (mood === "happy") {
         eyes = `
-          <path d="M36 47 Q41 41 46 47" fill="none" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M54 47 Q59 41 64 47" fill="none" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M36 47 Q41 40 46 47" fill="none" stroke="#161614" stroke-width="3" stroke-linecap="round"/>
+          <path d="M54 47 Q59 40 64 47" fill="none" stroke="#161614" stroke-width="3" stroke-linecap="round"/>
         `;
-        mouth = `<path d="M43 63 Q50 71 57 63" fill="#161614" stroke="#161614" stroke-width="1.5" stroke-linejoin="round"/>`;
-        extra = `<circle cx="34" cy="54" r="3.2" fill="#f87171" opacity="0.55"/><circle cx="66" cy="54" r="3.2" fill="#f87171" opacity="0.55"/>`;
+        mouth = `<path d="M42 63 Q50 72 58 63" fill="#161614" stroke="#161614" stroke-width="1.5" stroke-linejoin="round"/>`;
+        extra = `<circle cx="34" cy="54" r="3.4" fill="#f87171" opacity="0.6"/><circle cx="66" cy="54" r="3.4" fill="#f87171" opacity="0.6"/>`;
+      } else if (mood === "wink") {
+        eyes = `
+          <circle cx="41" cy="47" r="3.6" fill="#161614"/>
+          <circle cx="42.3" cy="45.6" r="1.2" fill="#ffffff"/>
+          <path d="M54 47 Q59 42 64 47" fill="none" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M35 40 Q41 37 46 40" fill="none" stroke="#161614" stroke-width="2.3" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M44 63 Q51 69 57 62" fill="none" stroke="#161614" stroke-width="2.5" stroke-linecap="round"/>`;
+        extra = `<circle cx="66" cy="54" r="3.2" fill="#f87171" opacity="0.5"/>`;
       } else if (mood === "oops") {
         eyes = `
           <path d="M37 44 L44 50 M44 44 L37 50" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
           <path d="M56 44 L63 50 M63 44 L56 50" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
         `;
-        mouth = `<ellipse cx="50" cy="65" rx="4" ry="3" fill="#161614"/>`;
+        mouth = `<ellipse cx="50" cy="65" rx="4.2" ry="3.2" fill="#161614"/>`;
       } else if (mood === "sweat") {
         eyes = `
-          <circle cx="41" cy="48" r="4.2" fill="#ffffff" stroke="#161614" stroke-width="2"/>
-          <circle cx="59" cy="48" r="4.2" fill="#ffffff" stroke="#161614" stroke-width="2"/>
+          <circle cx="41" cy="48" r="4.3" fill="#ffffff" stroke="#161614" stroke-width="2"/>
+          <circle cx="59" cy="48" r="4.3" fill="#ffffff" stroke="#161614" stroke-width="2"/>
           <circle cx="41" cy="48" r="1.8" fill="#161614"/>
           <circle cx="59" cy="48" r="1.8" fill="#161614"/>
         `;
@@ -836,33 +995,72 @@
         extra = `<path d="M72 34 Q76 41 72 44 Q68 41 72 34 Z" fill="#38bdf8" stroke="#161614" stroke-width="1.6"/>`;
       }
 
+      const handMarkup = showHand ? `
+        <g class="svg-wave-arm">
+          <!-- Little chalk stick -->
+          <rect x="81" y="52" width="5" height="16" rx="2" transform="rotate(24 83 60)" fill="#ffffff" stroke="#161614" stroke-width="2.2"/>
+          <!-- Cartoon hand -->
+          <circle cx="80" cy="69" r="7.5" fill="#fde4c8" stroke="#161614" stroke-width="2.6"/>
+        </g>
+      ` : "";
+
       return `
         <svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="René Descartes mascot">
+          <!-- Wavy 17th-century bob hair -->
           <path d="M22 44 C18 66, 14 78, 24 84 C30 88, 36 82, 36 74 L64 74 C64 82, 70 88, 76 84 C86 78, 82 66, 78 44 C76 22, 66 14, 50 14 C34 14, 24 22, 22 44 Z"
                 fill="#292524" stroke="#161614" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Black doublet -->
           <path d="M24 98 C26 82, 36 76, 50 76 C64 76, 74 82, 76 98 Z"
                 fill="#161614" stroke="#161614" stroke-width="3"/>
+          <!-- Iconic white Dutch collar -->
           <path d="M34 78 L50 88 L43 96 L29 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
           <path d="M66 78 L50 88 L57 96 L71 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Face -->
           <rect x="30" y="27" width="40" height="47" rx="19" fill="#fde4c8" stroke="#161614" stroke-width="3"/>
+          <!-- Parted bangs -->
           <path d="M28 40 C30 24, 42 20, 50 25 C58 20, 70 24, 72 40 C66 33, 56 32, 50 36 C44 32, 34 33, 28 40 Z"
                 fill="#292524" stroke="#161614" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Nose -->
           <path d="M50 47 L48 54 L52 54" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           ${eyes}
-          <path d="M38 59 Q44 55 50 58 Q56 55 62 59" fill="none" stroke="#161614" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Twitchy French mustache -->
+          <path class="svg-stache" d="M37 59 Q44 55 50 58 Q56 55 63 59" fill="none" stroke="#161614" stroke-width="2.7" stroke-linecap="round"/>
           ${mouth}
-          <polygon points="47.5,69 52.5,69 50,73" fill="#161614"/>
+          <!-- Soul patch -->
+          <polygon points="47.5,69 52.5,69 50,73.5" fill="#161614"/>
           ${extra}
+          ${handMarkup}
         </svg>
       `;
     }
 
     const HUB_QUIPS = [
       '"I think, therefore I math."',
-      '"Standards-aligned. No calculators, mon ami!"',
+      '"No calculators, mon ami!"',
       '"I invented the grid—use the scratchpad!"',
-      '"First run is official. Make it count!"'
+      '"First run is official. Make it count!"',
+      '"Beat the clock. Flex the tiles."',
+      '"Hey! Watch the mustache!"'
     ];
+    let quipIndex = 0;
+
+    const hubMascotBtn = document.getElementById("hub-mascot-btn");
+    hubMascotBtn.addEventListener("click", () => {
+      playSound("boop");
+      quipIndex = (quipIndex + 1) % HUB_QUIPS.length;
+      document.getElementById("hub-quip").textContent = HUB_QUIPS[quipIndex];
+
+      hubMascotBtn.classList.remove("boing");
+      void hubMascotBtn.offsetWidth;
+      hubMascotBtn.classList.add("boing");
+
+      const moods = ["happy", "wink"];
+      const pick = moods[quipIndex % moods.length];
+      hubMascotBtn.innerHTML = getDescartesSVG(pick, true);
+      setTimeout(() => {
+        hubMascotBtn.innerHTML = getDescartesSVG("idle", true);
+      }, 900);
+    });
 
     const TIER_META = [
       { id: "elementary", tag: "01", name: "Elementary", std: "Common Core K–5", qTimeLimit: 15, basePts: 100 },
@@ -1153,7 +1351,7 @@
     function setGameMascot(mood, tempMs = 0) {
       const el = document.getElementById("game-mascot");
       el.className = "mini-mascot-wrap" + (mood !== "idle" ? ` ${mood}` : "");
-      el.innerHTML = getDescartesSVG(mood);
+      el.innerHTML = getDescartesSVG(mood, false);
       clearTimeout(mascotTimeout);
       if (tempMs > 0) {
         mascotTimeout = setTimeout(() => {
@@ -1268,8 +1466,8 @@
       const numStr = String(PUZZLE_NUMBER).padStart(2, "0");
       document.getElementById("puzzle-badge").textContent = `NO. ${numStr} • DAILY MATH`;
       document.getElementById("streak-pill").textContent = `🔥 ${stats.streak}`;
-      document.getElementById("hub-mascot").innerHTML = getDescartesSVG("idle");
-      document.getElementById("hub-quip").textContent = HUB_QUIPS[Math.floor(Math.random() * HUB_QUIPS.length)];
+      hubMascotBtn.innerHTML = getDescartesSVG("idle", true);
+      document.getElementById("hub-quip").textContent = HUB_QUIPS[quipIndex];
 
       const hub = document.getElementById("tier-hub");
       hub.innerHTML = "";
@@ -1521,7 +1719,7 @@
         res.correct >= 3 ? '"Tres bien! Your coordinates are aligned."' :
         '"Even I needed scratch paper. Check the answers below!"';
 
-      document.getElementById("result-mascot").innerHTML = getDescartesSVG(mood);
+      document.getElementById("result-mascot").innerHTML = getDescartesSVG(mood, res.correct >= 4);
       document.getElementById("result-quip").textContent = quip;
       document.getElementById("result-rank").textContent = res.rank;
       document.getElementById("final-score").textContent = res.score.toLocaleString();
