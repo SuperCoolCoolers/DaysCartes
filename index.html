@@ -9,7 +9,7 @@
 
   <!-- Open Graph / Link Preview -->
   <meta property="og:title" content="DaysCartes — Daily Math Ladder" />
-  <meta property="og:description" content="Elementary to College. 5 questions per tier. Race the clock, use the scratchpad, and beat your friends." />
+  <meta property="og:description" content="Elementary to College. 5 questions per tier. Race the clock, use the scratchpad, and climb the global leaderboard." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="DaysCartes — Daily Math Ladder" />
@@ -17,6 +17,9 @@
 
   <!-- Descartes Mascot Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23facc15' stroke='%23161614' stroke-width='6'/%3E%3Cpath d='M22 44 C18 66, 14 78, 24 84 C30 88, 36 82, 36 74 L64 74 C64 82, 70 88, 76 84 C86 78, 82 66, 78 44 C76 22, 66 14, 50 14 C34 14, 24 22, 22 44 Z' fill='%23292524' stroke='%23161614' stroke-width='3'/%3E%3Crect x='30' y='27' width='40' height='47' rx='19' fill='%23fde4c8' stroke='%23161614' stroke-width='3'/%3E%3Cpath d='M28 40 C30 24, 42 20, 50 25 C58 20, 70 24, 72 40 C66 33, 56 32, 50 36 C44 32, 34 33, 28 40 Z' fill='%23292524' stroke='%23161614' stroke-width='2.6'/%3E%3Ccircle cx='41' cy='47' r='3.6' fill='%23161614'/%3E%3Ccircle cx='59' cy='47' r='3.6' fill='%23161614'/%3E%3Cpath d='M38 59 Q44 55 50 58 Q56 55 62 59' fill='none' stroke='%23161614' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='47.5,68 52.5,68 50,73' fill='%23161614'/%3E%3C/svg%3E" />
+
+  <!-- Supabase JS Client (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,47 +69,50 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
     }
     .hub-meta-right { display: flex; align-items: center; gap: 6px; }
     .brand-badge {
       display: inline-block;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       background: var(--surface);
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
     .streak-pill {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
-    .sound-btn {
+    .icon-pill-btn {
       background: var(--surface);
+      color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
       border-radius: 999px;
       padding: 3px 9px;
-      font-size: 0.82rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
-      line-height: 1.2;
+      line-height: 1.25;
     }
-    .sound-btn:active { transform: translateY(2px); box-shadow: none; }
+    .icon-pill-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Hero Mascot Stage (Home Screen) */
+    /* Hero Mascot Stage */
     .hero-stage {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -162,9 +168,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .mascot-btn:hover { transform: scale(1.04) rotate(-1deg); }
-    .mascot-btn.boing {
-      animation: mascotBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .mascot-btn.boing { animation: mascotBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
     @keyframes mascotFloat {
       0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -178,7 +182,6 @@
       100% { transform: scale(1, 1) translateY(0); }
     }
 
-    /* Floating Math Doodles around Mascot */
     .math-doodle {
       position: absolute;
       font-family: "JetBrains Mono", monospace;
@@ -205,37 +208,12 @@
     }
 
     /* SVG Internal Animations */
-    .svg-eyes-blink {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: eyeBlink 4.2s infinite;
-    }
-    @keyframes eyeBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95%, 97% { transform: scaleY(0.1); }
-    }
-    .svg-wave-arm {
-      transform-box: fill-box;
-      transform-origin: 20% 85%;
-      animation: chalkWave 1.8s ease-in-out infinite;
-    }
-    @keyframes chalkWave {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(14deg); }
-      50% { transform: rotate(-6deg); }
-      75% { transform: rotate(10deg); }
-    }
-    .svg-stache {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: stacheTwitch 5s ease-in-out infinite;
-    }
-    @keyframes stacheTwitch {
-      0%, 88%, 100% { transform: rotate(0deg); }
-      91% { transform: rotate(-4deg); }
-      94% { transform: rotate(4deg); }
-      97% { transform: rotate(0deg); }
-    }
+    .svg-eyes-blink { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4.2s infinite; }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 95%, 97% { transform: scaleY(0.1); } }
+    .svg-wave-arm { transform-box: fill-box; transform-origin: 20% 85%; animation: chalkWave 1.8s ease-in-out infinite; }
+    @keyframes chalkWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(14deg); } 50% { transform: rotate(-6deg); } 75% { transform: rotate(10deg); } }
+    .svg-stache { transform-box: fill-box; transform-origin: center; animation: stacheTwitch 5s ease-in-out infinite; }
+    @keyframes stacheTwitch { 0%, 88%, 100% { transform: rotate(0deg); } 91% { transform: rotate(-4deg); } 94% { transform: rotate(4deg); } 97% { transform: rotate(0deg); } }
 
     .hero-quip {
       display: inline-block;
@@ -259,16 +237,10 @@
     }
 
     /* Results Mascot Row */
-    .mascot-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .mascot-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
     .mascot-wrap {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
@@ -322,7 +294,6 @@
     .mini-mascot-wrap.oops { background: #fee2e2; transform: rotate(-7deg); }
     .mini-mascot-wrap.sweat { background: #ffedd5; }
 
-    /* Brand Header (Results) */
     .brand-header { text-align: center; margin-bottom: 10px; }
     .countdown-line {
       font-family: "JetBrains Mono", monospace;
@@ -401,6 +372,7 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
     .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(22, 22, 20, 0.25); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent { background: var(--yellow); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
     .btn-accent:active { box-shadow: 0 1px 0 var(--ink); }
     .btn-secondary { background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--ink); margin-top: 9px; }
@@ -614,7 +586,7 @@
       border: 2px solid var(--ink);
       box-shadow: 0 5px 0 var(--ink);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 16px;
       text-align: center;
       margin-bottom: 12px;
     }
@@ -632,23 +604,152 @@
     }
     .big-score {
       font-family: "JetBrains Mono", monospace;
-      font-size: 2.7rem;
+      font-size: 2.6rem;
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.1;
       margin: 4px 0 8px;
     }
-    .tile-row { font-size: 1.35rem; letter-spacing: 3px; margin-bottom: 10px; }
+    .tile-row { font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 10px; }
     .result-pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .stat-pill {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: var(--paper);
       border: 2px solid var(--ink);
       border-radius: 999px;
       padding: 3px 10px;
     }
+
+    /* Leaderboard Card & Submit Form */
+    .lb-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .lb-header {
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .lb-submit-row {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      border-bottom: 1.5px solid rgba(22, 22, 20, 0.12);
+      background: #fffbeb;
+    }
+    .lb-input {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .lb-post-btn {
+      background: var(--green);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lb-post-btn:active { transform: translateY(2px); box-shadow: none; }
+    .lb-post-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .lb-rows { max-height: 220px; overflow-y: auto; }
+    .lb-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(22, 22, 20, 0.1);
+      font-size: 0.85rem;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row.me { background: #fef9c3; }
+    .lb-rank { font-family: "JetBrains Mono", monospace; font-weight: 800; color: var(--muted); }
+    .lb-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-score {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .lb-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Leaderboard Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 20, 0.55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 410px;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 6px 0 var(--ink);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-title { font-size: 1.15rem; font-weight: 700; }
+    .lb-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lb-tab {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-tab.active { background: var(--yellow); box-shadow: 0 2px 0 var(--ink); }
 
     /* Answer Review Drawer */
     .review-box {
@@ -674,21 +775,9 @@
       cursor: pointer;
     }
     .review-list { border-top: 2px solid var(--ink); max-height: 240px; overflow-y: auto; }
-    .review-item {
-      padding: 10px 12px;
-      border-bottom: 1.5px solid rgba(22, 22, 20, 0.12);
-      text-align: left;
-    }
+    .review-item { padding: 10px 12px; border-bottom: 1.5px solid rgba(22, 22, 20, 0.12); text-align: left; }
     .review-item:last-child { border-bottom: none; }
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .review-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
     .review-ans {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.82rem;
@@ -730,7 +819,8 @@
         <div class="brand-badge" id="puzzle-badge">NO. 01 • DAILY MATH</div>
         <div class="hub-meta-right">
           <div class="streak-pill" id="streak-pill">🔥 0</div>
-          <button class="sound-btn" id="btn-sound-hub" type="button" aria-label="Toggle sound">🔊</button>
+          <button class="icon-pill-btn" id="btn-open-lb" type="button">🏆 Top</button>
+          <button class="icon-pill-btn" id="btn-sound-hub" type="button" aria-label="Toggle sound">🔊</button>
         </div>
       </div>
 
@@ -767,7 +857,7 @@
           <span class="practice-tag hidden" id="practice-tag">Practice</span>
         </div>
         <div class="top-right">
-          <button class="sound-btn" id="btn-sound-game" type="button" aria-label="Toggle sound">🔊</button>
+          <button class="icon-pill-btn" id="btn-sound-game" type="button" aria-label="Toggle sound">🔊</button>
           <span class="timer" id="timer">15s</span>
         </div>
       </div>
@@ -835,6 +925,21 @@
         <div class="result-pills" id="result-pills"></div>
       </div>
 
+      <!-- GLOBAL LEADERBOARD CARD (THIS TIER) -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <span id="result-lb-title">🏆 Today's Global Top 10</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);" id="result-lb-sub">LIVE</span>
+        </div>
+        <div class="lb-submit-row hidden" id="lb-submit-row">
+          <input class="lb-input" id="lb-name-input" type="text" maxlength="14" placeholder="Enter nickname..." />
+          <button class="lb-post-btn" id="btn-post-score" type="button">Post Score</button>
+        </div>
+        <div class="lb-rows" id="result-lb-rows">
+          <div class="lb-empty">Loading leaderboard...</div>
+        </div>
+      </div>
+
       <!-- STANDARDS-ALIGNED ANSWER REVIEW -->
       <div class="review-box">
         <button class="review-toggle" id="btn-toggle-review" type="button">
@@ -852,7 +957,43 @@
     </div>
   </div>
 
+  <!-- GLOBAL LEADERBOARD MODAL (FROM HOME SCREEN) -->
+  <div class="modal-overlay hidden" id="lb-modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-title" id="modal-lb-title">🏆 Global Leaderboard</span>
+        <button class="back-btn" id="btn-close-lb" type="button">Close ✕</button>
+      </div>
+      <div class="lb-tabs" id="lb-tabs">
+        <button class="lb-tab active" data-tier="elementary" type="button">Elem</button>
+        <button class="lb-tab" data-tier="middle" type="button">Middle</button>
+        <button class="lb-tab" data-tier="high" type="button">High</button>
+        <button class="lb-tab" data-tier="college" type="button">College</button>
+      </div>
+      <div class="lb-card" style="margin-bottom: 0;">
+        <div class="lb-rows" id="modal-lb-rows" style="max-height: 320px;">
+          <div class="lb-empty">Loading leaderboard...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================
+    // SUPABASE CONFIGURATION
+    // =========================================================
+    const SUPABASE_URL = "https://dbtjdbdwnhlkdawaaxbv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_2iwW9Wt_9YKCFGIQl9fRvg_Ah_udzHU";
+
+    const sbConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY" &&
+      Boolean(window.supabase);
+
+    const sbClient = sbConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
     // --- WEB AUDIO SYNTH SOUND ENGINE ---
     let audioCtx = null;
     let isMuted = localStorage.getItem("dayscartes_muted") === "true";
@@ -862,9 +1003,7 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     }
 
     function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
@@ -886,9 +1025,8 @@
 
     function playSound(name) {
       if (isMuted) return;
-      if (name === "click") {
-        playTone(540, 0.045, "triangle", 0.06);
-      } else if (name === "boop") {
+      if (name === "click") playTone(540, 0.045, "triangle", 0.06);
+      else if (name === "boop") {
         playTone(440, 0.07, "sine", 0.08, 0);
         playTone(660, 0.11, "sine", 0.08, 0.05);
       } else if (name === "correct") {
@@ -921,7 +1059,17 @@
     document.getElementById("btn-sound-game").addEventListener("click", toggleSound);
     syncSoundButtons();
 
-    // --- FLEXIBLE MATH ANSWER MATCHING ---
+    // --- HELPERS ---
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function cleanNickname(raw) {
+      return raw.replace(/[^a-zA-Z0-9 _-]/g, "").trim().slice(0, 14);
+    }
+
     function parseMathValue(raw) {
       const s = String(raw).trim().replace(/\s+/g, "").replace(/−/g, "-");
       if (!s) return NaN;
@@ -929,9 +1077,7 @@
         const [num, den] = s.split("/").map(Number);
         return den === 0 ? NaN : num / den;
       }
-      if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(s)) {
-        return Number(s);
-      }
+      if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
       return NaN;
     }
 
@@ -941,10 +1087,7 @@
       if (uClean === eClean) return true;
       const uVal = parseMathValue(uClean);
       const eVal = parseMathValue(eClean);
-      if (!Number.isNaN(uVal) && !Number.isNaN(eVal)) {
-        return Math.abs(uVal - eVal) < 1e-6;
-      }
-      return false;
+      return !Number.isNaN(uVal) && !Number.isNaN(eVal) && Math.abs(uVal - eVal) < 1e-6;
     }
 
     // --- ANIMATED RENÉ DESCARTES MASCOT SVG ---
@@ -997,36 +1140,26 @@
 
       const handMarkup = showHand ? `
         <g class="svg-wave-arm">
-          <!-- Little chalk stick -->
           <rect x="81" y="52" width="5" height="16" rx="2" transform="rotate(24 83 60)" fill="#ffffff" stroke="#161614" stroke-width="2.2"/>
-          <!-- Cartoon hand -->
           <circle cx="80" cy="69" r="7.5" fill="#fde4c8" stroke="#161614" stroke-width="2.6"/>
         </g>
       ` : "";
 
       return `
         <svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="René Descartes mascot">
-          <!-- Wavy 17th-century bob hair -->
           <path d="M22 44 C18 66, 14 78, 24 84 C30 88, 36 82, 36 74 L64 74 C64 82, 70 88, 76 84 C86 78, 82 66, 78 44 C76 22, 66 14, 50 14 C34 14, 24 22, 22 44 Z"
                 fill="#292524" stroke="#161614" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Black doublet -->
           <path d="M24 98 C26 82, 36 76, 50 76 C64 76, 74 82, 76 98 Z"
                 fill="#161614" stroke="#161614" stroke-width="3"/>
-          <!-- Iconic white Dutch collar -->
           <path d="M34 78 L50 88 L43 96 L29 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
           <path d="M66 78 L50 88 L57 96 L71 88 Z" fill="#ffffff" stroke="#161614" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- Face -->
           <rect x="30" y="27" width="40" height="47" rx="19" fill="#fde4c8" stroke="#161614" stroke-width="3"/>
-          <!-- Parted bangs -->
           <path d="M28 40 C30 24, 42 20, 50 25 C58 20, 70 24, 72 40 C66 33, 56 32, 50 36 C44 32, 34 33, 28 40 Z"
                 fill="#292524" stroke="#161614" stroke-width="2.6" stroke-linejoin="round"/>
-          <!-- Nose -->
           <path d="M50 47 L48 54 L52 54" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           ${eyes}
-          <!-- Twitchy French mustache -->
           <path class="svg-stache" d="M37 59 Q44 55 50 58 Q56 55 63 59" fill="none" stroke="#161614" stroke-width="2.7" stroke-linecap="round"/>
           ${mouth}
-          <!-- Soul patch -->
           <polygon points="47.5,69 52.5,69 50,73.5" fill="#161614"/>
           ${extra}
           ${handMarkup}
@@ -1038,7 +1171,7 @@
       '"I think, therefore I math."',
       '"No calculators, mon ami!"',
       '"I invented the grid—use the scratchpad!"',
-      '"First run is official. Make it count!"',
+      '"First run is official. Climb the board!"',
       '"Beat the clock. Flex the tiles."',
       '"Hey! Watch the mustache!"'
     ];
@@ -1049,17 +1182,12 @@
       playSound("boop");
       quipIndex = (quipIndex + 1) % HUB_QUIPS.length;
       document.getElementById("hub-quip").textContent = HUB_QUIPS[quipIndex];
-
       hubMascotBtn.classList.remove("boing");
       void hubMascotBtn.offsetWidth;
       hubMascotBtn.classList.add("boing");
-
-      const moods = ["happy", "wink"];
-      const pick = moods[quipIndex % moods.length];
+      const pick = quipIndex % 2 === 0 ? "happy" : "wink";
       hubMascotBtn.innerHTML = getDescartesSVG(pick, true);
-      setTimeout(() => {
-        hubMascotBtn.innerHTML = getDescartesSVG("idle", true);
-      }, 900);
+      setTimeout(() => { hubMascotBtn.innerHTML = getDescartesSVG("idle", true); }, 900);
     });
 
     const TIER_META = [
@@ -1071,7 +1199,6 @@
 
     // --- 7-DAY STANDARDS-ALIGNED PUZZLE BANK (140 VERIFIED QUESTIONS) ---
     const PUZZLE_BANK = [
-      // DAY 1
       {
         elementary: [
           { q: "27 + 45 = ?", a: "72", tag: "2.NBT.B.5 • Place Value Addition" },
@@ -1102,7 +1229,6 @@
           { q: "Ways to choose 2 from 6 (6C2)", a: "15", tag: "Stats • Combinatorics" }
         ]
       },
-      // DAY 2
       {
         elementary: [
           { q: "68 + 54 = ?", a: "122", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1133,7 +1259,6 @@
           { q: "Evaluate: 5! ÷ 3!", a: "20", tag: "Stats • Permutations" }
         ]
       },
-      // DAY 3
       {
         elementary: [
           { q: "49 + 36 = ?", a: "85", tag: "2.NBT.B.5 • Place Value Addition" },
@@ -1164,7 +1289,6 @@
           { q: "Ways to choose 2 from 7 (7C2)", a: "21", tag: "Stats • Combinatorics" }
         ]
       },
-      // DAY 4
       {
         elementary: [
           { q: "83 + 29 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1195,7 +1319,6 @@
           { q: "2 × Expected value of a 6-sided die", a: "7", tag: "Stats • Expected Value" }
         ]
       },
-      // DAY 5
       {
         elementary: [
           { q: "56 + 67 = ?", a: "123", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1226,7 +1349,6 @@
           { q: "Ways to choose 3 from 5 (5C3)", a: "10", tag: "Stats • Combinatorics" }
         ]
       },
-      // DAY 6
       {
         elementary: [
           { q: "74 + 38 = ?", a: "112", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1257,7 +1379,6 @@
           { q: "Evaluate: 4! + 3!", a: "30", tag: "Stats • Factorials" }
         ]
       },
-      // DAY 7
       {
         elementary: [
           { q: "95 + 48 = ?", a: "143", tag: "3.NBT.A.2 • Multi-Digit Addition" },
@@ -1313,9 +1434,14 @@
 
     // --- STORAGE & STREAKS ---
     const STORAGE_KEY = `dayscartes_daily_${TODAY_KEY}`;
+    const SUBMITTED_KEY = `dayscartes_lb_posted_${TODAY_KEY}`;
     const STATS_KEY = "dayscartes_stats_v1";
+    const NAME_KEY = "dayscartes_player_name";
+
     let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let postedTiers = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || "{}");
     let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{"streak":0,"maxStreak":0,"lastDate":""}');
+    let savedNickname = localStorage.getItem(NAME_KEY) || "";
 
     function recordDailyPlay() {
       if (stats.lastDate === TODAY_KEY) return;
@@ -1327,6 +1453,130 @@
       stats.lastDate = TODAY_KEY;
       localStorage.setItem(STATS_KEY, JSON.stringify(stats));
     }
+
+    // --- GLOBAL LEADERBOARD API ---
+    async function loadLeaderboard(tierId, containerEl, limit = 10) {
+      if (!sbClient) {
+        containerEl.innerHTML = `<div class="lb-empty">Add your Supabase URL &amp; Publishable Key in index.html to go live.</div>`;
+        return;
+      }
+      containerEl.innerHTML = `<div class="lb-empty">Loading top scores...</div>`;
+      const { data, error } = await sbClient
+        .from("leaderboard_scores")
+        .select("id, player_name, score, correct, time_used, tiles")
+        .eq("puzzle_date", TODAY_KEY)
+        .eq("tier", tierId)
+        .order("score", { ascending: false })
+        .order("time_used", { ascending: true })
+        .limit(limit);
+
+      if (error) {
+        containerEl.innerHTML = `<div class="lb-empty">Could not load leaderboard right now.</div>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        containerEl.innerHTML = `<div class="lb-empty">No scores posted yet today. Be #1!</div>`;
+        return;
+      }
+
+      const myPostedId = postedTiers[tierId]?.rowId;
+      const medals = ["🥇", "🥈", "🥉"];
+      containerEl.innerHTML = data.map((row, idx) => {
+        const rankLabel = idx < 3 ? medals[idx] : `#${idx + 1}`;
+        const isMe = myPostedId && row.id === myPostedId;
+        return `
+          <div class="lb-row${isMe ? " me" : ""}">
+            <span class="lb-rank">${rankLabel}</span>
+            <span class="lb-name">${escapeHtml(row.player_name)} <span style="font-size:0.75rem;">${escapeHtml(row.tiles || "")}</span></span>
+            <span class="lb-score">${row.score.toLocaleString()} <span style="color:var(--muted);font-weight:600;">(${formatTime(row.time_used)})</span></span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitToLeaderboard(result) {
+      const inputEl = document.getElementById("lb-name-input");
+      const btnEl = document.getElementById("btn-post-score");
+      const cleanName = cleanNickname(inputEl.value);
+
+      if (cleanName.length < 2) {
+        inputEl.focus();
+        document.getElementById("toast").textContent = "Enter a nickname (2–14 letters/numbers).";
+        return;
+      }
+      if (!sbClient) {
+        document.getElementById("toast").textContent = "Supabase keys not configured yet.";
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Posting...";
+
+      const { data, error } = await sbClient
+        .from("leaderboard_scores")
+        .insert([{
+          puzzle_date: TODAY_KEY,
+          tier: result.id,
+          player_name: cleanName,
+          score: result.score,
+          correct: result.correct,
+          time_used: result.timeUsed,
+          tiles: result.tiles
+        }])
+        .select("id")
+        .single();
+
+      if (error) {
+        btnEl.disabled = false;
+        btnEl.textContent = "Post Score";
+        document.getElementById("toast").textContent = "Could not post score. Try again.";
+        return;
+      }
+
+      savedNickname = cleanName;
+      localStorage.setItem(NAME_KEY, savedNickname);
+      postedTiers[result.id] = { rowId: data?.id || true, name: cleanName };
+      localStorage.setItem(SUBMITTED_KEY, JSON.stringify(postedTiers));
+
+      playSound("correct");
+      document.getElementById("lb-submit-row").classList.add("hidden");
+      document.getElementById("toast").textContent = `Posted as ${cleanName}!`;
+      setTimeout(() => document.getElementById("toast").textContent = "", 2500);
+      loadLeaderboard(result.id, document.getElementById("result-lb-rows"), 10);
+    }
+
+    // --- LEADERBOARD MODAL ---
+    let modalTier = "elementary";
+    const lbModal = document.getElementById("lb-modal");
+    const modalRows = document.getElementById("modal-lb-rows");
+
+    function openLeaderboardModal(tierId = "elementary") {
+      modalTier = tierId;
+      document.getElementById("modal-lb-title").textContent = `🏆 DaysCartes #${PUZZLE_NUMBER} Top 15`;
+      document.querySelectorAll(".lb-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tier === modalTier);
+      });
+      lbModal.classList.remove("hidden");
+      loadLeaderboard(modalTier, modalRows, 15);
+    }
+
+    document.getElementById("btn-open-lb").addEventListener("click", () => {
+      playSound("click");
+      openLeaderboardModal(modalTier);
+    });
+    document.getElementById("btn-close-lb").addEventListener("click", () => {
+      playSound("click");
+      lbModal.classList.add("hidden");
+    });
+    lbModal.addEventListener("click", (e) => {
+      if (e.target === lbModal) lbModal.classList.add("hidden");
+    });
+    document.querySelectorAll(".lb-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        playSound("click");
+        openLeaderboardModal(tab.dataset.tier);
+      });
+    });
 
     // --- STATE ---
     let activeTierIdx = 0;
@@ -1423,22 +1673,15 @@
     function stopDrawing() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); }
     canvas.addEventListener("pointerup", stopDrawing);
     canvas.addEventListener("pointercancel", stopDrawing);
-    document.getElementById("btn-clear-board").addEventListener("click", () => {
-      playSound("click");
-      clearBoard();
-    });
-
+    document.getElementById("btn-clear-board").addEventListener("click", () => { playSound("click"); clearBoard(); });
     document.getElementById("btn-toggle-board").addEventListener("click", (e) => {
       playSound("click");
       const isHidden = canvas.classList.toggle("hidden");
       e.target.textContent = isHidden ? "Show" : "Hide";
       if (!isHidden) resizeBoard();
     });
-
     window.addEventListener("resize", () => {
-      if (!screens.game.classList.contains("hidden") && !canvas.classList.contains("hidden")) {
-        resizeBoard();
-      }
+      if (!screens.game.classList.contains("hidden") && !canvas.classList.contains("hidden")) resizeBoard();
     });
 
     // --- GAME LOGIC ---
@@ -1572,7 +1815,6 @@
       const el = document.getElementById("timer");
       const fill = document.getElementById("timer-fill");
       const isLow = timeLeft <= 5;
-
       el.textContent = formatTime(timeLeft);
       el.classList.toggle("low", isLow);
       fill.style.width = `${Math.max(0, (timeLeft / tier.qTimeLimit) * 100)}%`;
@@ -1582,9 +1824,8 @@
     function updateInputDisplay() {
       const el = document.getElementById("answer-display");
       el.classList.remove("empty", "retry");
-      if (currentInput) {
-        el.textContent = currentInput;
-      } else if (showRetryMsg) {
+      if (currentInput) el.textContent = currentInput;
+      else if (showRetryMsg) {
         el.textContent = "Not quite — try again";
         el.classList.add("retry");
       } else {
@@ -1729,6 +1970,22 @@
         <span class="stat-pill">${formatTime(res.timeUsed)} TOTAL</span>
       `;
 
+      // Leaderboard section on Results
+      document.getElementById("result-lb-title").textContent = `🏆 ${res.name} Top 10`;
+      const submitRow = document.getElementById("lb-submit-row");
+      const nameInput = document.getElementById("lb-name-input");
+      const postBtn = document.getElementById("btn-post-score");
+      const canPost = !wasPractice && !postedTiers[res.id] && sbConfigured;
+
+      submitRow.classList.toggle("hidden", !canPost);
+      if (canPost) {
+        nameInput.value = savedNickname;
+        postBtn.disabled = false;
+        postBtn.textContent = "Post Score";
+      }
+      loadLeaderboard(res.id, document.getElementById("result-lb-rows"), 10);
+
+      // Answer Review
       const reviewList = document.getElementById("review-list");
       reviewList.classList.add("hidden");
       document.getElementById("review-arrow").textContent = "▼";
@@ -1773,6 +2030,13 @@
       });
     }
 
+    document.getElementById("btn-post-score").addEventListener("click", () => {
+      if (lastResult) submitToLeaderboard(lastResult);
+    });
+    document.getElementById("lb-name-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && lastResult) submitToLeaderboard(lastResult);
+    });
+
     document.getElementById("btn-toggle-review").addEventListener("click", () => {
       playSound("click");
       const list = document.getElementById("review-list");
@@ -1780,33 +2044,18 @@
       document.getElementById("review-arrow").textContent = hidden ? "▼" : "▲";
     });
 
-    document.getElementById("btn-back").addEventListener("click", () => {
-      playSound("click");
-      clearInterval(timerId);
-      renderHub();
-    });
-    document.getElementById("btn-to-hub").addEventListener("click", () => {
-      playSound("click");
-      renderHub();
-    });
-    document.getElementById("btn-replay").addEventListener("click", () => {
-      playSound("click");
-      startTier(activeTierIdx, true);
-    });
-    document.getElementById("btn-share").addEventListener("click", () => {
-      playSound("click");
-      copyShareText(lastResult, "toast");
-    });
-    document.getElementById("btn-hub-share").addEventListener("click", () => {
-      playSound("click");
-      copyShareText(null, "hub-toast");
-    });
+    document.getElementById("btn-back").addEventListener("click", () => { playSound("click"); clearInterval(timerId); renderHub(); });
+    document.getElementById("btn-to-hub").addEventListener("click", () => { playSound("click"); renderHub(); });
+    document.getElementById("btn-replay").addEventListener("click", () => { playSound("click"); startTier(activeTierIdx, true); });
+    document.getElementById("btn-share").addEventListener("click", () => { playSound("click"); copyShareText(lastResult, "toast"); });
+    document.getElementById("btn-hub-share").addEventListener("click", () => { playSound("click"); copyShareText(null, "hub-toast"); });
 
     document.querySelectorAll(".key").forEach(btn => {
       btn.addEventListener("click", () => handleKey(btn.dataset.key));
     });
 
     window.addEventListener("keydown", (e) => {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
       if (e.key >= "0" && e.key <= "9") handleKey(e.key);
       else if (e.key === "-" || e.key === "/" || e.key === ".") handleKey(e.key);
       else if (e.key === "Backspace") handleKey("DEL");
